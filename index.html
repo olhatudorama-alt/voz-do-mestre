@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Voz do Mestre Jesus — Edição Completa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=IM+Fell+English:ital@0;1&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --gold-pale: #F5EDD6;
+    --brown-deep: #3D2B1F;
+    --brown-mid: #6B4C35;
+    --brown-light: #A07850;
+    --cream: #FAF3E8;
+    --sky-dawn: #B8D4E8;
+    --sky-warm: #E8C9A0;
+    --olive: #7A8C5E;
+    --water: #8BAFC7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lora', serif;
+    background: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── SCENE CONTAINER ── */
+  .scene {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 60px;
+  }
+
+  /* ── WATERCOLOR SKY ── */
+  .sky {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 120% 60% at 30% -10%, #F7E8C8 0%, transparent 60%),
+      radial-gradient(ellipse 80% 50% at 80% 10%, #E8D4B8 0%, transparent 55%),
+      radial-gradient(ellipse 100% 80% at 50% 100%, #C8DCEE 0%, #B0CCE4 40%, transparent 70%),
+      linear-gradient(175deg, #F2DDB8 0%, #E8C89A 20%, #D4B882 35%, #C8D8E8 55%, #A8C4DC 80%, #90B0CC 100%);
+  }
+
+  /* Watercolor texture overlay */
+  .sky::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Cfilter id='wc'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='4' seed='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='800' height='600' filter='url(%23wc)' opacity='0.08'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    mix-blend-mode: multiply;
+  }
+
+  /* ── SVG LANDSCAPE ── */
+  .landscape {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 75vh;
+    z-index: 1;
+  }
+
+  /* ── LIGHT RAYS ── */
+  .light-rays {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .ray {
+    position: absolute;
+    top: -20%;
+    width: 2px;
+    height: 120%;
+    background: linear-gradient(180deg, rgba(255,235,180,0.35) 0%, transparent 100%);
+    transform-origin: top center;
+    animation: rayGlow 6s ease-in-out infinite alternate;
+  }
+  .ray:nth-child(1) { left: 25%; transform: rotate(-8deg); width: 80px; animation-delay: 0s; opacity: 0.4; }
+  .ray:nth-child(2) { left: 38%; transform: rotate(-3deg); width: 40px; animation-delay: 1s; opacity: 0.25; }
+  .ray:nth-child(3) { left: 50%; transform: rotate(2deg); width: 120px; animation-delay: 0.5s; opacity: 0.5; }
+  .ray:nth-child(4) { left: 62%; transform: rotate(6deg); width: 60px; animation-delay: 1.5s; opacity: 0.3; }
+  .ray:nth-child(5) { left: 75%; transform: rotate(10deg); width: 90px; animation-delay: 2s; opacity: 0.35; }
+
+  @keyframes rayGlow {
+    from { opacity: 0.2; }
+    to { opacity: 0.6; }
+  }
+
+  /* ── DOVE ── */
+  .dove {
+    position: fixed;
+    top: 18%;
+    left: 52%;
+    z-index: 3;
+    width: 60px;
+    opacity: 0;
+    animation: doveFloat 20s ease-in-out infinite, doveFade 3s ease 1s forwards;
+  }
+
+  @keyframes doveFloat {
+    0%   { transform: translate(0, 0) rotate(-5deg); }
+    25%  { transform: translate(30px, -20px) rotate(3deg); }
+    50%  { transform: translate(-20px, -35px) rotate(-3deg); }
+    75%  { transform: translate(15px, -15px) rotate(5deg); }
+    100% { transform: translate(0, 0) rotate(-5deg); }
+  }
+
+  @keyframes doveFade {
+    to { opacity: 0.7; }
+  }
+
+  /* ── CONTENT PANEL ── */
+  .content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    max-width: 680px;
+    width: 100%;
+    animation: contentRise 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  }
+
+  @keyframes contentRise {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── TITLE CARD ── */
+  .title-card {
+    background: rgba(250, 243, 232, 0.88);
+    border: 1.5px solid rgba(201, 168, 76, 0.5);
+    border-radius: 4px;
+    padding: 36px 48px 32px;
+    margin-bottom: 28px;
+    backdrop-filter: blur(6px);
+    box-shadow:
+      0 4px 32px rgba(61, 43, 31, 0.12),
+      inset 0 1px 0 rgba(255,255,255,0.6);
+    position: relative;
+  }
+
+  /* Corner ornaments */
+  .title-card::before,
+  .title-card::after {
+    content: '✦';
+    position: absolute;
+    color: var(--gold);
+    font-size: 14px;
+    opacity: 0.7;
+  }
+  .title-card::before { top: 10px; left: 14px; }
+  .title-card::after  { bottom: 10px; right: 14px; }
+
+  .subtitle-top {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    color: var(--brown-light);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    opacity: 0.8;
+  }
+
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(26px, 5vw, 42px);
+    font-weight: 600;
+    color: var(--brown-deep);
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+
+  h1 span {
+    color: var(--brown-mid);
+    font-weight: 400;
+    display: block;
+    font-size: 0.72em;
+    letter-spacing: 0.12em;
+  }
+
+  .divider-ornament {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px auto 16px;
+    width: fit-content;
+  }
+
+  .divider-ornament::before,
+  .divider-ornament::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .divider-ornament span {
+    color: var(--gold);
+    font-size: 16px;
+  }
+
+  .verse {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--brown-mid);
+    line-height: 1.7;
+    max-width: 320px;
+    margin: 0 auto;
+    opacity: 0.9;
+  }
+
+  .verse cite {
+    display: block;
+    font-style: normal;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--brown-light);
+    margin-top: 8px;
+  }
+
+  /* ── INSTRUCTION BOX ── */
+  .instruction-box {
+    background: rgba(61, 43, 31, 0.82);
+    border: 1px solid rgba(201, 168, 76, 0.4);
+    border-radius: 4px;
+    padding: 22px 32px;
+    margin-bottom: 28px;
+    backdrop-filter: blur(8px);
+    max-width: 500px;
+    width: 100%;
+  }
+
+  .instruction-icon {
+    font-size: 22px;
+    margin-bottom: 10px;
+    display: block;
+    opacity: 0.85;
+  }
+
+  .instruction-text {
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--gold-pale);
+    font-style: italic;
+  }
+
+  .instruction-text strong {
+    color: var(--gold-light);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  .instruction-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 14px;
+    text-align: left;
+  }
+
+  .step-num {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    color: var(--gold);
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  .step-text {
+    font-size: 13.5px;
+    color: var(--gold-pale);
+    line-height: 1.6;
+    font-style: normal;
+    font-family: 'Lora', serif;
+  }
+
+  /* ── BUTTON ── */
+  .btn-word {
+    position: relative;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brown-deep);
+    background: linear-gradient(135deg, #E8D5A3 0%, #C9A84C 40%, #E8D5A3 70%, #B8952E 100%);
+    border: none;
+    padding: 18px 52px;
+    border-radius: 2px;
+    cursor: pointer;
+    box-shadow:
+      0 2px 0 rgba(100,70,20,0.4),
+      0 6px 24px rgba(61,43,31,0.25),
+      inset 0 1px 0 rgba(255,255,255,0.4);
+    transition: all 0.25s ease;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .btn-word::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.3) 50%, transparent 60%);
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+  }
+
+  .btn-word:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 4px 0 rgba(100,70,20,0.4),
+      0 12px 32px rgba(61,43,31,0.35),
+      inset 0 1px 0 rgba(255,255,255,0.5);
+  }
+
+  .btn-word:hover::before {
+    transform: translateX(200%);
+  }
+
+  .btn-word:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 rgba(100,70,20,0.4), 0 4px 12px rgba(61,43,31,0.2);
+  }
+
+  .btn-sub {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: rgba(250,243,232,0.5);
+  }
+
+  /* ── SCROLL OVERLAY ── */
+  .scroll-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(30, 20, 10, 0.0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: background 0.6s ease, opacity 0.3s ease;
+  }
+
+  .scroll-overlay.active {
+    pointer-events: all;
+    opacity: 1;
+    background: rgba(30, 20, 10, 0.75);
+    backdrop-filter: blur(4px);
+  }
+
+  /* ── SCROLL (PERGAMINHO) ── */
+  .scroll-wrap {
+    position: relative;
+    width: min(680px, 92vw);
+    max-height: 85vh;
+    transform: scaleY(0);
+    transform-origin: center center;
+    transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    overflow: hidden;
+  }
+
+  .scroll-overlay.active .scroll-wrap {
+    transform: scaleY(1);
+  }
+
+  /* Parchment texture */
+  .scroll-body {
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(220, 195, 140, 0.6) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 70%, rgba(200, 170, 110, 0.5) 0%, transparent 45%),
+      radial-gradient(ellipse at 50% 50%, rgba(240, 220, 170, 0.3) 0%, transparent 70%),
+      linear-gradient(160deg, #F0E2C0 0%, #E8D4A8 30%, #DFC898 60%, #E8D4A8 80%, #EEE0BA 100%);
+    border-radius: 8px;
+    padding: 0;
+    box-shadow:
+      0 20px 80px rgba(20,12,4,0.6),
+      0 0 0 1px rgba(150, 110, 50, 0.4),
+      inset 0 2px 8px rgba(255,240,200,0.5);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Scroll top rod */
+  .scroll-rod {
+    height: 28px;
+    background: linear-gradient(180deg, #8B6B3D 0%, #C9A84C 30%, #F5E8C0 50%, #C9A84C 70%, #7A5C2E 100%);
+    border-radius: 4px 4px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .scroll-rod::before,
+  .scroll-rod::after {
+    content: '◆';
+    color: var(--gold-light);
+    font-size: 12px;
+    position: absolute;
+  }
+  .scroll-rod::before { left: 16px; }
+  .scroll-rod::after  { right: 16px; }
+
+  .scroll-rod-bottom {
+    height: 28px;
+    background: linear-gradient(180deg, #7A5C2E 0%, #C9A84C 30%, #F5E8C0 50%, #C9A84C 70%, #8B6B3D 100%);
+    border-radius: 0 0 4px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .scroll-rod-bottom::before,
+  .scroll-rod-bottom::after {
+    content: '◆';
+    color: var(--gold-light);
+    font-size: 12px;
+    position: absolute;
+  }
+  .scroll-rod-bottom::before { left: 16px; }
+  .scroll-rod-bottom::after  { right: 16px; }
+
+  /* Parchment content area */
+  .scroll-content {
+    padding: 32px 48px;
+    max-height: calc(85vh - 100px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(150,110,50,0.4) transparent;
+  }
+
+  .scroll-content::-webkit-scrollbar { width: 5px; }
+  .scroll-content::-webkit-scrollbar-track { background: transparent; }
+  .scroll-content::-webkit-scrollbar-thumb { background: rgba(150,110,50,0.4); border-radius: 3px; }
+
+  /* Scroll entry content */
+  .entry-header {
+    text-align: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(150,110,50,0.3);
+  }
+
+  .entry-num {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--brown-light);
+    margin-bottom: 6px;
+  }
+
+  .entry-title {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--brown-deep);
+    margin-bottom: 4px;
+  }
+
+  .entry-archetype {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--brown-mid);
+  }
+
+  .entry-verse-box {
+    background: rgba(150,110,50,0.08);
+    border-left: 3px solid var(--gold);
+    padding: 14px 18px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .entry-verse-text {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--brown-deep);
+    line-height: 1.7;
+    margin-bottom: 4px;
+  }
+
+  .entry-verse-ref {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--brown-light);
+  }
+
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--brown-deep);
+    text-transform: uppercase;
+    margin: 20px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(61,43,31,0.3), transparent);
+  }
+
+  .entry-body {
+    font-family: 'Lora', serif;
+    font-size: 14px;
+    color: var(--brown-deep);
+    line-height: 1.85;
+    margin-bottom: 8px;
+  }
+
+  .voz-box {
+    background: rgba(61,43,31,0.07);
+    border: 1px solid rgba(150,110,50,0.25);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+
+  .voz-text {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--brown-deep);
+    line-height: 1.75;
+  }
+
+  .keyword-box {
+    text-align: center;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(150,110,50,0.3);
+  }
+
+  .keyword-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--brown-light);
+    margin-bottom: 6px;
+  }
+
+  .keyword-word {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--brown-deep);
+    letter-spacing: 0.1em;
+  }
+
+  /* Font size controls */
+  .font-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 6px 0 14px;
+    border-bottom: 1px solid rgba(150,110,50,0.15);
+    margin-bottom: 4px;
+  }
+
+  .font-controls span {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--brown-light);
+    margin-right: 4px;
+  }
+
+  .font-btn {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    color: var(--brown-mid);
+    background: rgba(150,110,50,0.1);
+    border: 1px solid rgba(150,110,50,0.3);
+    border-radius: 2px;
+    width: 30px;
+    height: 28px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+
+  .font-btn:hover {
+    background: rgba(150,110,50,0.22);
+    color: var(--brown-deep);
+  }
+
+  .font-btn:active {
+    transform: scale(0.93);
+  }
+
+  .close-btn {
+    display: block;
+    margin: 16px auto 0;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--brown-light);
+    background: transparent;
+    border: 1px solid rgba(150,110,50,0.3);
+    padding: 10px 24px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+  }
+
+  .close-btn:hover {
+    background: rgba(150,110,50,0.1);
+    color: var(--brown-deep);
+  }
+
+  /* ── PEOPLE SILHOUETTES in landscape ── */
+  .figure { opacity: 0; animation: figureAppear 2s ease forwards; }
+  .figure:nth-child(1) { animation-delay: 2.0s; }
+  .figure:nth-child(2) { animation-delay: 2.4s; }
+  .figure:nth-child(3) { animation-delay: 2.8s; }
+
+  @keyframes figureAppear {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── WATER SHIMMER ── */
+  .water-shimmer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 22vh;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .shimmer-line {
+    position: absolute;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,220,0.6), transparent);
+    animation: shimmerMove 4s ease-in-out infinite;
+  }
+
+  .shimmer-line:nth-child(1) { width: 40%; left: 10%; top: 30%; animation-delay: 0s; }
+  .shimmer-line:nth-child(2) { width: 25%; left: 45%; top: 50%; animation-delay: 1.3s; }
+  .shimmer-line:nth-child(3) { width: 35%; left: 60%; top: 70%; animation-delay: 0.7s; }
+  .shimmer-line:nth-child(4) { width: 20%; left: 20%; top: 80%; animation-delay: 2s; }
+
+  @keyframes shimmerMove {
+    0%, 100% { opacity: 0; transform: translateX(-10px); }
+    50% { opacity: 1; transform: translateX(10px); }
+  }
+
+  @media (max-width: 500px) {
+    .title-card { padding: 28px 24px 24px; }
+    .scroll-content { padding: 24px 24px; }
+    .instruction-box { padding: 18px 20px; }
+    .btn-word { padding: 16px 36px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SKY -->
+<div class="sky"></div>
+
+<!-- LIGHT RAYS -->
+<div class="light-rays">
+  <div class="ray"></div>
+  <div class="ray"></div>
+  <div class="ray"></div>
+  <div class="ray"></div>
+  <div class="ray"></div>
+</div>
+
+<!-- DOVE SVG -->
+<svg class="dove" viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M40 30 C35 20, 15 18, 5 25 C15 22, 30 28, 40 30Z" fill="rgba(255,255,255,0.85)"/>
+  <path d="M40 30 C45 20, 65 18, 75 25 C65 22, 50 28, 40 30Z" fill="rgba(255,255,255,0.85)"/>
+  <path d="M40 30 C38 38, 35 45, 30 50 C35 44, 40 36, 40 30Z" fill="rgba(255,255,255,0.85)"/>
+  <path d="M40 30 C42 38, 45 45, 50 50 C45 44, 40 36, 40 30Z" fill="rgba(255,255,255,0.85)"/>
+  <ellipse cx="40" cy="30" rx="6" ry="5" fill="rgba(255,255,255,0.9)"/>
+  <circle cx="37" cy="28" r="1.5" fill="rgba(180,160,120,0.8)"/>
+</svg>
+
+<!-- LANDSCAPE SVG -->
+<svg class="landscape" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hillGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#8FA86A;stop-opacity:0.9"/>
+      <stop offset="100%" style="stop-color:#6B8050;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="hillGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#7A9660;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#5C7444;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#8BAFC7;stop-opacity:0.9"/>
+      <stop offset="100%" style="stop-color:#6A94B4;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="pathGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#C8A87A;stop-opacity:0.7"/>
+      <stop offset="100%" style="stop-color:#B89060;stop-opacity:0.5"/>
+    </linearGradient>
+    <filter id="blur1">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="blur2">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <!-- Watercolor noise -->
+    <filter id="watercolor">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="5" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feBlend in="SourceGraphic" in2="grayNoise" mode="multiply" result="blended"/>
+      <feComposite in="blended" in2="SourceGraphic" operator="in"/>
+    </filter>
+  </defs>
+
+  <!-- Distant mountains (blurred, misty) -->
+  <path d="M0,280 L120,180 L200,220 L320,140 L440,200 L560,160 L680,190 L800,150 L920,185 L1040,155 L1160,175 L1280,145 L1440,165 L1440,600 L0,600Z"
+        fill="rgba(160,180,200,0.35)" filter="url(#blur2)"/>
+
+  <!-- Mid hills left -->
+  <path d="M0,340 C80,290 160,310 240,280 C320,250 380,270 460,285 C480,287 500,600 0,600Z"
+        fill="url(#hillGrad2)" filter="url(#blur1)" opacity="0.7"/>
+
+  <!-- Mid hills right -->
+  <path d="M980,320 C1060,285 1140,305 1220,275 C1300,248 1380,265 1440,280 L1440,600 L980,600Z"
+        fill="url(#hillGrad2)" filter="url(#blur1)" opacity="0.7"/>
+
+  <!-- LAKE OF GALILEE -->
+  <ellipse cx="720" cy="480" rx="580" ry="140" fill="url(#waterGrad)" opacity="0.85"/>
+  <!-- Water reflections -->
+  <ellipse cx="680" cy="470" rx="400" ry="80" fill="rgba(180,210,235,0.3)"/>
+  <path d="M300,455 Q500,445 700,460 Q900,475 1100,455" stroke="rgba(255,255,220,0.35)" stroke-width="1.5" fill="none"/>
+  <path d="M380,475 Q580,462 780,478 Q950,490 1050,470" stroke="rgba(255,255,220,0.25)" stroke-width="1" fill="none"/>
+
+  <!-- Shore foreground -->
+  <path d="M0,490 C100,470 200,480 350,488 C450,493 550,485 650,490 C750,495 850,487 950,492 C1050,496 1150,488 1250,491 C1350,494 1400,490 1440,488 L1440,600 L0,600Z"
+        fill="#C8A878" opacity="0.9"/>
+
+  <!-- Shore stones / texture -->
+  <ellipse cx="180" cy="510" rx="25" ry="8" fill="rgba(180,150,100,0.5)"/>
+  <ellipse cx="350" cy="515" rx="15" ry="5" fill="rgba(170,140,90,0.4)"/>
+  <ellipse cx="1100" cy="508" rx="20" ry="7" fill="rgba(180,150,100,0.45)"/>
+  <ellipse cx="1280" cy="513" rx="18" ry="6" fill="rgba(175,145,95,0.4)"/>
+
+  <!-- Main foreground hill -->
+  <path d="M0,540 C200,480 400,500 600,510 C800,520 1000,500 1200,508 C1350,514 1420,510 1440,508 L1440,600 L0,600Z"
+        fill="#8A7450" opacity="0.6"/>
+
+  <!-- Dirt path winding to shore -->
+  <path d="M680,600 C675,570 672,545 668,520 C664,500 658,495 655,490"
+        stroke="url(#pathGrad)" stroke-width="18" fill="none" stroke-linecap="round"/>
+  <path d="M760,600 C755,570 752,545 748,520 C744,500 738,495 735,490"
+        stroke="url(#pathGrad)" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Olive trees left -->
+  <g opacity="0.85">
+    <!-- Tree 1 -->
+    <rect x="140" y="430" width="6" height="65" fill="#7A6040" rx="3"/>
+    <ellipse cx="143" cy="410" rx="32" ry="28" fill="#6B8C48" opacity="0.8"/>
+    <ellipse cx="155" cy="420" rx="22" ry="18" fill="#7A9C54" opacity="0.7"/>
+    <ellipse cx="133" cy="418" rx="18" ry="15" fill="#5C7A3C" opacity="0.6"/>
+    <!-- Tree 2 -->
+    <rect x="220" y="445" width="5" height="55" fill="#7A6040" rx="2"/>
+    <ellipse cx="222" cy="428" rx="24" ry="20" fill="#7A9C54" opacity="0.75"/>
+    <ellipse cx="232" cy="435" rx="18" ry="14" fill="#6B8C48" opacity="0.6"/>
+  </g>
+
+  <!-- Olive trees right -->
+  <g opacity="0.85">
+    <rect x="1260" y="435" width="6" height="60" fill="#7A6040" rx="3"/>
+    <ellipse cx="1263" cy="415" rx="30" ry="26" fill="#6B8C48" opacity="0.8"/>
+    <ellipse cx="1275" cy="425" rx="20" ry="16" fill="#7A9C54" opacity="0.7"/>
+    <rect x="1330" y="448" width="5" height="50" fill="#7A6040" rx="2"/>
+    <ellipse cx="1332" cy="432" rx="22" ry="18" fill="#7A9C54" opacity="0.75"/>
+  </g>
+
+  <!-- FIGURES (people by the shore) -->
+  <!-- Figure 1: standing, looking at water, left of center -->
+  <g class="figure" transform="translate(540, 462)">
+    <!-- robe -->
+    <path d="M0,0 C-8,5 -10,25 -8,55 L8,55 C10,25 8,5 0,0Z" fill="#C8A878" opacity="0.9"/>
+    <!-- head -->
+    <ellipse cx="0" cy="-8" rx="7" ry="8" fill="#D4A870"/>
+    <!-- head covering -->
+    <path d="M-8,-10 C-6,-20 6,-20 8,-10 L6,-6 C4,-8 -4,-8 -6,-6Z" fill="#B09060"/>
+    <!-- arms -->
+    <path d="M-8,10 C-16,15 -20,22 -18,28" stroke="#C8A878" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- Figure 2: kneeling/sitting, center -->
+  <g class="figure" transform="translate(690, 474)">
+    <path d="M0,0 C-6,4 -8,18 -6,38 L6,38 C8,18 6,4 0,0Z" fill="#8B7454" opacity="0.85"/>
+    <ellipse cx="0" cy="-7" rx="6" ry="7" fill="#C8986A"/>
+    <path d="M-7,-9 C-5,-18 5,-18 7,-9 L5,-5 C3,-7 -3,-7 -5,-5Z" fill="#7A6040"/>
+  </g>
+
+  <!-- Figure 3: standing right, arms slightly raised -->
+  <g class="figure" transform="translate(820, 458)">
+    <path d="M0,0 C-9,6 -11,28 -9,58 L9,58 C11,28 9,6 0,0Z" fill="#B09878" opacity="0.9"/>
+    <ellipse cx="0" cy="-9" rx="7" ry="8" fill="#D4A870"/>
+    <path d="M-8,-11 C-6,-22 6,-22 8,-11 L6,-7 C4,-9 -4,-9 -6,-7Z" fill="#98806A"/>
+    <!-- raised arm -->
+    <path d="M8,12 C16,6 22,0 20,-6" stroke="#B09878" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M-8,12 C-14,18 -16,26 -14,32" stroke="#B09878" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- Boat on water -->
+  <g opacity="0.6" transform="translate(900, 440)">
+    <path d="M-30,10 C-25,5 25,5 30,10 C25,18 -25,18 -30,10Z" fill="#8B6B3D"/>
+    <rect x="-2" y="-20" width="3" height="30" fill="#7A5C2E"/>
+    <path d="M1,-18 L25,0 L1,0Z" fill="rgba(240,220,180,0.7)"/>
+  </g>
+
+  <!-- Small fishing boat far right -->
+  <g opacity="0.45" transform="translate(1050, 450)">
+    <path d="M-18,8 C-14,4 14,4 18,8 C14,14 -14,14 -18,8Z" fill="#7A5C2E"/>
+    <rect x="-1" y="-12" width="2" height="20" fill="#6B4C2A"/>
+  </g>
+</svg>
+
+<!-- WATER SHIMMER -->
+<div class="water-shimmer">
+  <div class="shimmer-line"></div>
+  <div class="shimmer-line"></div>
+  <div class="shimmer-line"></div>
+  <div class="shimmer-line"></div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="scene">
+  <div class="content">
+
+    <!-- Title Card -->
+    <div class="title-card">
+      <div class="subtitle-top">Mensagem Espiritual</div>
+      <h1>A Voz do<span>Mestre Jesus</span></h1>
+      <div class="divider-ornament"><span>✦</span></div>
+      <p class="verse">
+        "As minhas ovelhas ouvem a minha voz;<br>eu as conheço, e elas me seguem."
+        <cite>— João 10:27</cite>
+      </p>
+    </div>
+
+    <!-- Instruction Box -->
+    <div class="instruction-box">
+      <span class="instruction-icon">🕊️</span>
+      <p class="instruction-text"><strong>Como receber sua palavra:</strong></p>
+      <div class="instruction-step">
+        <div class="step-num">1</div>
+        <p class="step-text">Para teus pensamentos. Respira fundo. Entra em silêncio interior.</p>
+      </div>
+      <div class="instruction-step">
+        <div class="step-num">2</div>
+        <p class="step-text">Pede ao Senhor em teu coração uma palavra para o que precisas — sem pressa, com fé.</p>
+      </div>
+      <div class="instruction-step">
+        <div class="step-num">3</div>
+        <p class="step-text">Quando sentires que estás pronto, clica e recebe. O que chegar, não é acaso.</p>
+      </div>
+    </div>
+
+    <!-- CTA Button -->
+    <button class="btn-word" onclick="openScroll()">
+      ✦ &nbsp; Receber Minha Palavra &nbsp; ✦
+    </button>
+    <div class="btn-sub">Clica quando estiveres pronto</div>
+
+  </div>
+</div>
+
+<!-- SCROLL OVERLAY -->
+<div class="scroll-overlay" id="scrollOverlay" onclick="closeOnBackdrop(event)">
+  <div class="scroll-wrap" id="scrollWrap">
+    <div class="scroll-body">
+      <div class="scroll-rod"></div>
+      <div class="scroll-content" id="scrollContent">
+        <!-- Font size controls -->
+        <div class="font-controls">
+          <span>TEXTO</span>
+          <button class="font-btn" onclick="changeFontSize(-1)" title="Diminuir texto">A−</button>
+          <button class="font-btn" onclick="changeFontSize(1)"  title="Aumentar texto">A+</button>
+        </div>
+        <!-- Entry content will be injected here -->
+        <div class="entry-header">
+          <div class="entry-num" id="entryNum">ENTRADA 1</div>
+          <div class="entry-title" id="entryTitle">O Filho do Homem / Presença / Porta</div>
+          <div class="entry-archetype" id="entryArchetype">Arquétipo: O Filho do Homem</div>
+        </div>
+
+        <div class="entry-verse-box">
+          <div class="entry-verse-text" id="entryVerse">"Eu sou a porta; se alguém entrar por mim, será salvo."</div>
+          <div class="entry-verse-ref" id="entryRef">— João 10:9</div>
+        </div>
+
+        <div class="section-label">O Que Está Latente</div>
+        <p class="entry-body" id="entryLatente">Há em ti uma busca que não encontra porta. Algo que procura passagem — não violenta, não forçada, mas legítima. Uma entrada que pertence ao que já é teu por direito de filho...</p>
+
+        <div class="section-label">O Que Te Visita Agora</div>
+        <p class="entry-body" id="entryVisita">A Porta está diante de ti hoje. Não como obstáculo, mas como passagem oferecida. O que era fechado pode abrir — se a mão que bate conhece o nome de quem abre...</p>
+
+        <div class="section-label">O Que Vem Com o Caminho</div>
+        <p class="entry-body" id="entryCaminho">Do outro lado da porta que o Cristo é, há pasto. Não urgência, não cobrança — há espaço para ser. A entrada que Ele oferece não conduz a mais labirintos, mas a um lugar onde podes, finalmente, parar de procurar...</p>
+
+        <div class="section-label">🕊️ Voz do Mestre</div>
+        <div class="voz-box">
+          <p class="voz-text" id="entryVoz">"Eu sou a Porta — não o guarda que vigia, mas a abertura que convida. Bate. Eu ouço antes que tua mão se mova. E ao abrires, não entrarás em mais corredor: entrarás em Mim."</p>
+        </div>
+
+        <div class="section-label">⚠ Quando Te Resistes</div>
+        <p class="entry-body" id="entryResistencia">Buscas entradas alternativas — pela lógica, pelo esforço, pela aprovação alheia. Mas toda porta que não é Cristo, abre para outro corredor...</p>
+
+        <div class="section-label">✨ Para o Caminho</div>
+        <p class="entry-body" id="entryCaminhoPratica">Hoje, antes de qualquer decisão importante, para na soleira. Imagina uma porta. E pergunta: "Senhor, és Tu quem abre isso?"</p>
+
+        <div class="keyword-box">
+          <div class="keyword-label">PALAVRA-CHAVE</div>
+          <div class="keyword-word" id="entryKeyword">PORTA</div>
+        </div>
+
+        <button class="close-btn" onclick="closeScroll()">✦ Fechar Pergaminho ✦</button>
+      </div>
+      <div class="scroll-rod-bottom"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Entries 1–23 (Etapa B1)
+const entries = [
+  {
+    num: 1, archetype: "O Filho do Homem", interaction: "Presença", symbol: "Porta",
+    verse: "Eu sou a porta; se alguém entrar por mim, será salvo, e entrará, e sairá, e achará pastagens.",
+    ref: "João 10:9",
+    latente: "Há em ti uma busca que não encontra porta. Algo que procura passagem — não violenta, não forçada, mas legítima. Uma entrada que pertence ao que já é teu por direito de filho. Mas há um cansaço de bater onde não abre, de tentar onde não há soleira.",
+    visita: "A Porta está diante de ti hoje. Não como obstáculo, mas como passagem oferecida. O que era fechado pode abrir — se a mão que bate conhece o nome de quem abre. E este nome, tu já conheces.",
+    caminho: "Do outro lado da porta que o Cristo é, há pasto. Não urgência, não cobrança — há espaço para ser. A entrada que Ele oferece não conduz a mais labirintos. Conduz a um lugar onde podes finalmente parar de procurar.",
+    voz: "Eu sou a Porta — não o guarda que vigia, mas a abertura que convida. Bate. Eu ouço antes que tua mão se mova. E ao abrires, não entrarás em mais corredor: entrarás em Mim.",
+    resistencia: "Buscas entradas alternativas — pela lógica, pelo esforço, pela aprovação alheia. Mas toda porta que não é Cristo, abre para outro corredor. E todo corredor sem Ele leva ao cansaço.",
+    pratica: "Hoje, antes de qualquer decisão importante, para na soleira. Imagina uma porta. E pergunta em oração: 'Senhor, és Tu quem abre isso?' Aguarda. A resposta virá — talvez como paz, talvez como pausa.",
+    keyword: "PORTA"
+  },
+  {
+    num: 2, archetype: "O Filho do Homem", interaction: "Encarnação", symbol: "Palavra",
+    verse: "E o Verbo se fez carne e habitou entre nós.",
+    ref: "João 1:14",
+    latente: "Há uma distância que cultivaste entre o sagrado e o cotidiano. Como se Deus pertencesse aos domingos, às orações formais, aos momentos solenes. Mas o Verbo que se fez carne veio exatamente para abolir essa fronteira.",
+    visita: "O Cristo que te visita hoje não vem de longe — vem do meio. Do meio da tua semana, da tua fadiga, da tua mesa. A encarnação não foi evento histórico apenas: é o princípio eterno de que Deus entra no concreto.",
+    caminho: "À medida que permites que o sagrado habite o ordinário, tua vida inteira se torna lugar de encontro. Não apenas o altar — mas a cozinha, o escritório, o caminho de volta para casa. O Verbo encarnado santifica tudo que toca.",
+    voz: "Eu não vim habitar apenas nos templos. Vim habitar em carne — na tua carne, na tua história, no teu idioma. Não há lugar demasiado comum para Minha presença. Eu sou o Deus que desceu.",
+    resistencia: "Ao separares o espiritual do material, empobreces os dois. O que não é santificado pela presença do Verbo encarnado torna-se vazio de sentido. E o espiritual sem encarnação vira abstração sem peso.",
+    pratica: "Hoje, escolhe um momento comum — uma refeição, um percurso, uma tarefa — e conscientiza-te: o Verbo habita aqui também. Diz em silêncio: 'Senhor, estás neste momento. Eu reconheço.'",
+    keyword: "PALAVRA"
+  },
+  {
+    num: 3, archetype: "O Filho do Homem", interaction: "Humildade", symbol: "Areia",
+    verse: "Qualquer que ouve estas minhas palavras e não as pratica, assemelhá-lo-ei a um homem insensato que edificou a sua casa sobre a areia.",
+    ref: "Mateus 7:26",
+    latente: "Há construções na tua vida que repousam sobre fundamentos não examinados. Não por má-fé — por pressa, por hábito, por medo de descobrir que o chão sob os pés é mais frágil do que parecia.",
+    visita: "O Filho do Homem não aponta a areia para te envergonhar, mas para te salvar da tempestade que virá. O exame do fundamento é ato de misericórdia — acontece agora, quando ainda há tempo de reposicionar.",
+    caminho: "Humilhar-se diante da areia que descobres não é derrota — é a única sabedoria que protege. Quem reconhece o fundamento frágil antes da chuva, pode ainda escolher a Rocha. E a Rocha não muda de endereço.",
+    voz: "Não te mostro a areia para te destruir. Mostro-a porque te amo demasiado para deixar que a tempestade te ensine o que eu já sei. Reconstrói comigo. Sobre o que dura.",
+    resistencia: "Ao ignorares os sinais de fundamento frágil, apostas que a tempestade não virá. Mas ela vem — sempre. E o que não foi examinado e corrigido, desmorona com muito mais estrondo.",
+    pratica: "Hoje, identifica uma área da tua vida onde o alicerce pode ser areia. Não a condenes — apenas a examina. Pergunta: 'Senhor, o que está embaixo disso?' E escuta.",
+    keyword: "AREIA"
+  },
+  {
+    num: 4, archetype: "O Filho do Homem", interaction: "Proximidade", symbol: "Coração",
+    verse: "Porque onde estiver o vosso tesouro, aí estará também o vosso coração.",
+    ref: "Mateus 6:21",
+    latente: "O coração segue o que valoriza — e há algo nele que tem seguido o que não deveria. Não por traição intencional, mas pelo acúmulo silencioso de pequenas lealdades a coisas que não sustentam.",
+    visita: "O Filho do Homem se aproxima do teu coração hoje — não para auditá-lo com severidade, mas para perguntar com ternura: onde está o teu tesouro? A resposta revelará onde o coração realmente vive.",
+    caminho: "Reposicionar o coração é obra gradual — começa com honestidade sobre o que mais te move. E à medida que o tesouro se desloca para o que é eterno, o coração o segue. Não por esforço forçado, mas por amor que se aprofunda.",
+    voz: "Eu não te peço o coração por direito de posse. Peço-o porque sei o que acontece quando ele habita onde não encontra descanso. Onde Eu sou tesouro, o coração finalmente chega em casa.",
+    resistencia: "Ao dividires o coração entre o eterno e o transitório, vives em conflito interno constante. Duas lealdades que puxam em direções opostas produzem exaustão — não abundância.",
+    pratica: "Hoje, faz uma pergunta honesta: 'O que mais me preocupa quando acordo de manhã?' Isso revela onde o coração habita. Entrega essa resposta ao Senhor — sem julgamento, apenas como oferenda.",
+    keyword: "CORAÇÃO"
+  },
+  {
+    num: 5, archetype: "O Filho do Homem", interaction: "Provisão", symbol: "Pão",
+    verse: "Dai-nos hoje o nosso pão de cada dia.",
+    ref: "Mateus 6:11",
+    latente: "Há uma ansiedade de provisão que te acompanha — o medo de que não será suficiente, de que o amanhã chegará vazio. Essa ansiedade é antiga, anterior a qualquer escassez real que já viveste.",
+    visita: "O ensinamento do pão diário não é sobre quantidade — é sobre ritmo. Receber hoje o que é de hoje. Não acumular o mês inteiro por medo, nem esquecer de receber por distração. O Filho do Homem provê no tempo certo.",
+    caminho: "À medida que praticas receber o pão de cada dia — gratidão pelo presente sem ansiedade do amanhã — a confiança cresce. Não a confiança ingênua que ignora a realidade, mas a que sabe Quem sustenta.",
+    voz: "Eu ensinei a orar pelo pão de hoje — não do mês, não do ano. Porque quero que saibas que amanhã também Eu estarei aqui. Cada dia de provisão é uma prova nova do Meu cuidado. Não acumules o que já receberás.",
+    resistencia: "A ansiedade de provisão que não é entregue se transforma em controle. E o controle que não confia em Deus esgota — porque nunca é suficiente para garantir o amanhã que só Ele governa.",
+    pratica: "Hoje, antes de comer, para um momento. Não para ritual — para reconhecimento: 'Este pão veio de Ti. Hoje tens provido. Amanhã também.' Repete até que a gratidão seja mais real que a ansiedade.",
+    keyword: "PÃO"
+  },
+  {
+    num: 6, archetype: "O Filho do Homem", interaction: "Libertação", symbol: "Chave",
+    verse: "E dar-te-ei as chaves do reino dos céus.",
+    ref: "Mateus 16:19",
+    latente: "Há portas fechadas na tua vida que julgavas não ter autoridade para abrir. Situações, relacionamentos, chamados que parecem trancados — e tu passas por elas como quem não tem a chave.",
+    visita: "O Filho do Homem confia chaves — não como instrumento de poder, mas de serviço. As chaves que Ele entrega abrem o que precisa ser aberto para que outros entrem também. A autoridade que vem d'Ele não é para enriquecer quem a carrega: é para liberar o que estava preso.",
+    caminho: "Ao reconheceres as chaves que já tens — em oração, em palavra, em serviço — e as usares com fidelidade, portas começam a se mover. Não por tua força, mas pela autoridade que foi delegada. A chave não funciona na mão de quem não sabe que a tem.",
+    voz: "Já te dei o que precisas para o que te chamei a fazer. Não esperes mais autorização — tens as chaves. O que te impede de usá-las não é falta delas: é dúvida de que elas são tuas. São.",
+    resistencia: "Ao esperares que outros abram o que foi confiado a ti, desperdiças a chave. E o que deveria ser aberto por tua mão permanece fechado — não porque Deus não deu, mas porque tu não usaste.",
+    pratica: "Hoje, identifica uma porta que tens evitado. Pergunta: 'Que chave já tenho para isso?' Ora pedindo coragem de usá-la. E dá o primeiro passo — mesmo que a porta demore a se mover.",
+    keyword: "CHAVE"
+  },
+  {
+    num: 7, archetype: "O Filho do Homem", interaction: "Encontro", symbol: "Lado Transpassado",
+    verse: "Um dos soldados furou-lhe o lado com uma lança, e logo saiu sangue e água.",
+    ref: "João 19:34",
+    latente: "Há feridas em ti que nunca foram realmente tocadas — apenas cobertas. Feridas de rejeição, de traição, de silêncio que cortou mais fundo que palavras. O Filho do Homem carrega em Seu corpo ressurreto as marcas do que foi atravessado.",
+    visita: "O Cristo que te encontra hoje não é o Cristo sem cicatriz. É o que foi ferido — e que guarda as marcas não como vergonha, mas como prova de que o amor atravessou o pior. Tua ferida não te afasta d'Ele: ela te aproxima.",
+    caminho: "Deixar que tua ferida seja tocada — não exposta ao mundo, mas entregue a Ele — é o início da cura real. Não a que apaga a cicatriz, mas a que transforma a dor em testemunho. O lado transpassado que sarou é prova de que tudo pode ser atravessado.",
+    voz: "Eu guardo as marcas não porque não pude apagá-las — mas porque escolhi ficar com elas. São a linguagem que fala mais alto do que qualquer argumento: o amor ficou. Tua ferida não é tua sentença. É o lugar onde Eu entro.",
+    resistencia: "Ao fechares a ferida sem entregá-la, ela continua sangrando por dentro. A armadura que construíste para não ser ferido de novo pesa mais do que a dor que temes.",
+    pratica: "Hoje, identifica uma ferida antiga — não para revivê-la, mas para apresentá-la. Em silêncio, diz: 'Senhor, este lugar dói. Entra aqui.' Não é fraqueza. É a oração mais corajosa que existe.",
+    keyword: "LADO TRANSPASSADO"
+  },
+  {
+    num: 8, archetype: "O Filho do Homem", interaction: "Perdão", symbol: "Pecado",
+    verse: "Os seus muitos pecados lhe são perdoados, porque amou muito.",
+    ref: "Lucas 7:47",
+    latente: "Há algo que carregas como sentença — uma falha, uma escolha, um tempo que passou de forma que não deveria. E o peso desse registro interno é mais pesado do que qualquer acusação externa.",
+    visita: "O Filho do Homem não contabiliza para condenar. Ele vê o amor que há por baixo da falha — e é esse amor que move o perdão. A mulher que ungiu os pés d'Ele não veio com argumentos: veio com lágrimas. E isso foi suficiente.",
+    caminho: "Receber o perdão é tão difícil quanto pedi-lo — às vezes mais. Porque receber exige acreditar que és digno de ser absolvido. E essa crença, quando falta, mantém a culpa mesmo depois que o perdão foi pronunciado.",
+    voz: "Não te peço que proves que mereces. Peço que venhas — com o que tens, com o que és, com o que fizeste. O perdão não é prêmio para quem se corrigiu: é presente para quem se apresenta.",
+    resistencia: "Ao te negares o perdão que o Cristo já pronunciou, tornas-te teu próprio juiz — e um juiz mais severo do que Ele jamais seria. A autopunição não é santidade: é orgulho invertido.",
+    pratica: "Hoje, pronuncia em voz alta — mesmo que baixa — o que tens carregado. E depois diz: 'Senhor, recebo o perdão que ofereces.' Não uma vez. Quantas vezes precisar, até que o coração acredite.",
+    keyword: "PECADO"
+  },
+  {
+    num: 9, archetype: "O Filho do Homem", interaction: "Redenção", symbol: "Sangue",
+    verse: "Nele temos a redenção pelo seu sangue, a remissão dos pecados.",
+    ref: "Efésios 1:7",
+    latente: "Há um registro que o mundo mantém sobre ti — e que tu mesmo mantens. Erros que definem, fracassos que identificam, passado que persegue. A redenção não apaga o que foi — ela transforma o que significa.",
+    visita: "O Filho do Homem veio resgatar — não reparar superficialmente. A redenção que Ele opera é profunda: vai à raiz do que estava perdido e o traz de volta com valor novo. O que foi resgatado não é apenas restaurado: é elevado.",
+    caminho: "Caminhar como redimido é diferente de caminhar como desculpado. O redimido sabe o preço que foi pago — e isso transforma como vive, como escolhe, como ama. A redenção não é licença para continuar igual: é capacitação para ser diferente.",
+    voz: "O que custou Meu sangue tem valor que tu ainda não dimensionaste completamente. Não te resgotei para que vivesses como se fosses barato. Vive à altura do que foste comprado. Não por obrigação — por revelação do teu valor.",
+    resistencia: "Ao viveres abaixo do que foste redimido para ser, desperdiças o que foi pago. Não por ingratidão consciente, mas por não compreender o preço — e portanto não compreender teu próprio valor.",
+    pratica: "Hoje, olha para algo que fazes ou dizes que está abaixo do teu valor redimido. Não com culpa — com consciência. Diz: 'Fui comprado com preço. Quero viver à altura disso.'",
+    keyword: "SANGUE"
+  },
+  {
+    num: 10, archetype: "O Filho do Homem", interaction: "Cura", symbol: "Toque",
+    verse: "Jesus, estendendo a mão, tocou-o.",
+    ref: "Mateus 8:3",
+    latente: "Há em ti algo que aprendeu a não pedir toque — por vergonha, por rejeição antiga, por medo de ser considerado impuro ou inadequado. E essa distância aprendida se tornou muro entre ti e o que cura.",
+    visita: "O Filho do Homem estende a mão. Não espera que te tornes tocável primeiro — toca antes. O leproso foi tocado antes de ser curado. O toque precedeu a transformação. Hoje, a mão se estende na tua direção.",
+    caminho: "Deixar-se ser tocado pelo Cristo é o primeiro passo da cura que vai além do físico. É permitir que a Presença entre nas zonas que delimitaste como intocáveis. E o que recebe o toque d'Ele, não volta ao mesmo estado.",
+    voz: "Estendo a mão — não porque és limpo, mas porque quero que sejas. Não te peço que primeiro te cures para que eu te toque. É o Meu toque que te cura. Deixa-Me chegar.",
+    resistencia: "Ao manteres a distância por julgamento próprio — 'não mereço ser tocado' — inverts a ordem: colocas tua impureza como maior do que Meu poder de curar. E isso é subestimar o Cristo.",
+    pratica: "Hoje, em oração, imagina a mão do Cristo se estendendo em tua direção. Não fujas. Permite que ela chegue ao lugar que mais precisa de toque. Fica nessa imagem o tempo que precisares.",
+    keyword: "TOQUE"
+  },
+  {
+    num: 11, archetype: "O Filho do Homem", interaction: "Discernimento", symbol: "Porta",
+    verse: "Pedi, e dar-se-vos-á; buscai e achareis; batei, e abrir-se-vos-á.",
+    ref: "Mateus 7:7",
+    latente: "Há em ti uma timidez de pedir — como se o pedido fosse presumção, como se buscar fosse ingratidão pelo que já tens, como se bater fosse importunar. Mas o Filho do Homem não apenas permite o pedido: Ele o instrui.",
+    visita: "O discernimento que precisas hoje passa pela prática do pedir, buscar e bater. Não como fórmula mágica, mas como postura de dependência ativa. O que está fechado diante de ti não permanecerá fechado se a mão continuar batendo.",
+    caminho: "Persistir na busca sem desânimo é ato de fé — não de insistência teimosa. E o que se abre depois de muita busca, revela-se com uma clareza que a resposta fácil nunca teria. O discernimento amadurece no processo de procurar.",
+    voz: "Eu disse: batei — não: esperai passivamente. A postura que peço não é resignação, mas ação confiante. Bate na porta que importa. Busca o que é eterno. Pede com a certeza de quem sabe que Eu ouço.",
+    resistencia: "Ao desistires de bater antes da abertura, assumes que a resposta é não quando ainda não chegou. E a porta que poderia abrir-se permanece fechada — não porque Eu não ouvi, mas porque tu paraste.",
+    pratica: "Hoje, identifica algo que pediste e paraste de pedir. Volta a pedir — não com desesperança, mas com renovada confiança. Uma oração simples: 'Senhor, ainda estou aqui. Ainda confio. Ainda bato.'",
+    keyword: "PORTA"
+  },
+  {
+    num: 12, archetype: "O Filho do Homem", interaction: "Provação", symbol: "Deserto",
+    verse: "E logo o Espírito o impeliu para o deserto.",
+    ref: "Marcos 1:12",
+    latente: "Há um tempo árido que estás atravessando — ou que se aproxima. Não como punição, mas como preparação. O deserto que o Espírito escolheu para Jesus não foi acidente: foi escola antes do ministério.",
+    visita: "O Filho do Homem conhece o deserto por dentro: o silêncio longo, a fome real, a tentação que se apresenta quando a fraqueza está no auge. Hoje, Ele não te tira do deserto — caminha nele contigo.",
+    caminho: "O que o deserto ensina não se aprende em outro lugar. A dependência de Deus que nasce na aridez é mais profunda do que a que nasce na abundância. E quem sai do deserto sem ter capitulado, sai com uma autoridade que o conforto nunca poderia formar.",
+    voz: "Eu fui ao deserto antes de ti — e voltei. O que encontraste lá não tem poder final sobre ti. Permanece. Não ceda às vozes que oferecem atalhos. O que está sendo formado em ti no deserto é o que sustentará tudo que vem depois.",
+    resistencia: "Ao fugires do deserto antes do tempo, perdes a formação que só ele oferece. O atalho que parece saída pode ser exatamente a tentação que o deserto veio revelar.",
+    pratica: "Hoje, em vez de lutar contra o tempo árido, pergunta: 'O que este deserto está tentando me ensinar?' Anota. E ora: 'Senhor, que eu não saia daqui antes de receber o que vieste me dar.'",
+    keyword: "DESERTO"
+  },
+  {
+    num: 13, archetype: "O Filho do Homem", interaction: "Consolação", symbol: "Lágrimas",
+    verse: "E Jesus chorou.",
+    ref: "João 11:35",
+    latente: "Há uma dor que carregas em silêncio — não por força, mas por não saber a quem mostrar. Aprendeste cedo que chorar é fraqueza, que sentir é risco, que o coração exposto sangra mais. E então construíste o silêncio como proteção.",
+    visita: "O Cristo que chega hoje não traz explicações. Traz lágrimas. As Suas próprias. Diante da morte de Lázaro, diante da dor humana, Ele não discursou — Ele chorou. E esse choro não era derrota: era comunhão.",
+    caminho: "Quando permites que tuas lágrimas sejam vistas por Ele, algo se reorganiza. A dor não desaparece de imediato, mas deixa de ser solitária. E a solidão da dor é o que mais corrói por dentro. Chorar com o Cristo não é fraqueza — é profunda fé.",
+    voz: "Eu chorei diante do túmulo de quem amava — não porque não soubesse o que viria, mas porque a dor humana merecia ser honrada. A tua dor também merece. Não te peço que seques as lágrimas depressa. Peço que chores comigo.",
+    resistencia: "Ao suprimires o choro por aparência ou por medo de não parar, acumulas o que deveria fluir. E o que não flui, endurece. E o que endurece, fecha o coração — inclusive para o que é bom.",
+    pratica: "Hoje, se houver algo que quiseste chorar e não choraste, dá-te permissão. Não é fraqueza — é honestidade sagrada. Diz: 'Senhor, isto dói. Fico aqui contigo nesta dor.' Ele fica.",
+    keyword: "LÁGRIMAS"
+  },
+  {
+    num: 14, archetype: "O Cordeiro", interaction: "Silêncio", symbol: "Trono",
+    verse: "Jesus, porém, permanecia em silêncio.",
+    ref: "Mateus 27:12",
+    latente: "Há momentos em que falar não acrescenta verdade — apenas ruído. Tu tens sido pressionado a explicar-te, a defender-te, a justificar escolhas que nascem da consciência. O Cordeiro conhece esse lugar. Diante do trono do poder, Ele não disputa narrativa. Seu silêncio não é fraqueza: é domínio interior.",
+    visita: "Este é um tempo em que o silêncio te protege mais do que qualquer argumento. Responder agora seria entrar num jogo que não te pertence. O Cordeiro está diante do trono — não para ser absolvido, mas para revelar a natureza vazia do julgamento. O silêncio expõe o que a palavra esconderia.",
+    caminho: "Ao escolheres o silêncio, perderás a ilusão de controle. Talvez sejas mal interpretado, subestimado ou julgado. Mas há um tipo de autoridade que nasce quando se renuncia à necessidade de vencer discussões. O Cordeiro atravessa o trono sem se corromper por ele.",
+    voz: "Nem todo trono merece minha voz. Há silêncios que pesam mais do que sentenças. Se falasse para me defender, perderia o que vim preservar. Permanece comigo. O silêncio também é caminho.",
+    resistencia: "Confundes silêncio com derrota e palavra com força. Defende-te por medo de parecer fraco. E quanto mais explicas, mais entregas teu centro ao julgamento alheio.",
+    pratica: "Observa hoje onde tens falado apenas para te proteger. Experimenta não responder imediatamente. Entrega a Deus o impulso de justificar-te. Ora: 'Cordeiro manso, ensina-me a silenciar sem fugir, a permanecer inteiro mesmo quando sou julgado.'",
+    keyword: "TRONO"
+  },
+  {
+    num: 15, archetype: "O Cordeiro", interaction: "Multiplicação", symbol: "Lágrimas",
+    verse: "E Jesus chorou.",
+    ref: "João 11:35",
+    latente: "Há dores tuas que não se resolvem com respostas — perdas que não pedem explicação, apenas presença. O Cordeiro não observa o sofrimento à distância: Ele se aproxima, sente e chora. Suas lágrimas não são sinal de fraqueza, mas de comunhão profunda com a condição humana.",
+    visita: "Talvez tenhas aprendido a ser forte cedo demais. A conter lágrimas, a justificar dores, a seguir adiante sem digerir o que foi perdido. Mas o Cristo, plenamente humano, ensina outro caminho: há dores que só se transformam quando são choradas diante de Deus.",
+    caminho: "Depois das lágrimas, algo se move. Nem sempre imediatamente, nem sempre como esperas. Mas a misericórdia que nasce do choro verdadeiro abre espaço para a vida voltar a respirar. O Cordeiro chora antes de agir, porque reconhece que a dor precisa ser honrada antes de ser redimida.",
+    voz: "Não te apresses a secar o que ainda precisa cair. Eu conheço o peso que carregas e não o desprezo. Chora comigo. Minhas lágrimas não te condenam — elas te acompanham.",
+    resistencia: "Transformas a dor em cinismo ou dureza. Aprendes a sobreviver, mas desaprendes a sentir. E aquilo que não foi chorado acaba endurecendo o coração.",
+    pratica: "Permite-te sentir hoje, sem pressa de resolver. Leva a Deus aquilo que ainda dói, sem discurso elaborado. Se vierem lágrimas, não as interrompas. Ora: 'Cordeiro compassivo, recebe minhas lágrimas. Que elas não sejam fuga, mas entrega.'",
+    keyword: "LÁGRIMAS"
+  },
+  {
+    num: 16, archetype: "O Cordeiro", interaction: "Perda", symbol: "Casa",
+    verse: "As raposas têm covis, e as aves do céu ninhos; mas o Filho do Homem não tem onde reclinar a cabeça.",
+    ref: "Mateus 8:20",
+    latente: "Há um sentimento de não pertencer que te acompanha. Talvez hajas perdido uma casa — não apenas um lugar físico, mas um lar interior: uma certeza, um relacionamento, uma identidade estável. O Cordeiro conhece esse desamparo.",
+    visita: "A perda que sentes hoje não é punição. É convite a descobrir onde verdadeiramente habitas. O Cordeiro não promete segurança nos muros que constróis — promete presença no caminho. Quando tudo que parecia lar se desfaz, o que resta é a pergunta essencial: 'Em quem habito, e não apenas onde?'",
+    caminho: "Depois da perda da casa, vem o aprendizado da habitação interior. Nada externo pode substituir o lar que se encontra em Cristo. Mas esse lar não é abrigo do sofrimento — é companhia dentro dele.",
+    voz: "Não te prometi muros que não caem. Prometi estar contigo quando caírem. A casa que buscas não se ergue de tijolos — se forma quando permites que Eu habite em ti. Não perdes o lar quando Me tens.",
+    resistencia: "Agarras-te a estruturas que já se desmancharam. Chamas de lar o que é apenas hábito. E ao recusar a perda, recusas também a liberdade que ela pode trazer.",
+    pratica: "Hoje, nomeia o que perdeste — uma casa, um pertencimento, uma certeza. Não o dramatizes. Apenas o reconhece como real. Depois ora: 'Cordeiro sem lar, ensina-me a habitar em Ti quando tudo ao redor desmorona.'",
+    keyword: "CASA"
+  },
+  {
+    num: 17, archetype: "O Cordeiro", interaction: "Ressurreição", symbol: "Nome",
+    verse: "Jesus disse: Maria! Ela, voltando-se, exclamou em hebraico: Rabôni!",
+    ref: "João 20:16",
+    latente: "Há em ti uma sensação de perda que não é apenas ausência — é desorientação. Algo terminou, algo foi enterrado, e mesmo assim teu coração ainda procura. O Cordeiro conhece esse estado: quando a vida continua, mas o sentido parece fora do lugar.",
+    visita: "O chamado não vem como anúncio grandioso. Vem simples, direto, pessoal. O Cordeiro não grita para a multidão quando quer restaurar alguém — Ele chama pelo nome. E quando o nome é pronunciado, a realidade muda de posição: o que parecia fim revela-se transição.",
+    caminho: "Ao reconhecer a voz, algo em ti desperta. A dor não é apagada, mas perde o domínio. A ressurreição que o Cordeiro oferece não ignora o luto — ela o atravessa com presença. Seguir novamente começa com esse gesto mínimo: voltar-se ao ouvir o próprio nome.",
+    voz: "Eu te chamo como te conheço, não como te perdeste. Quando respondes, não é o passado que retorna — é a vida que se reposiciona. Vem. Ainda há caminho.",
+    resistencia: "Confundes ressurreição com retorno ao que era antes. E por não reconhecer a nova forma da vida, permaneces preso ao túmulo vazio.",
+    pratica: "Silencia hoje por um momento. Presta atenção ao modo como és chamado — por Deus, não pelos rótulos. Deixa que teu nome seja dito sem pressa. Ora: 'Cordeiro ressurreto, chama-me como me vês.'",
+    keyword: "NOME"
+  },
+  {
+    num: 18, archetype: "O Cordeiro", interaction: "Encontro", symbol: "Ovelha",
+    verse: "Qual de vós, tendo cem ovelhas e perdendo uma delas, não deixa as noventa e nove no campo e vai após a perdida até encontrá-la?",
+    ref: "Lucas 15:4",
+    latente: "Estás cansado de ti mesmo. Tentaste manter o caminho, mas tropeçaste, e ao olhar para os lados — não há ninguém. Sentes que te afastaste demais, que já não sabes mais orar como antes, nem sentir como antes. Mas é justamente quando te achas longe que o Cordeiro vem — não com cobrança, mas com compaixão.",
+    visita: "És a ovelha que Ele procura. Não importa o motivo da tua dispersão. Ele não envia recado. Ele vem. E quando te encontra, não fala primeiro: Ele te carrega. Hoje, há um reencontro acontecendo — mesmo que tu ainda não o sintas por completo.",
+    caminho: "Aceitar ser encontrado exige humildade. O orgulho quer voltar caminhando, mostrando força. Mas o Evangelho começa com rendição. Hoje é dia de reconhecer: 'Estou perdido, mas quero ser achado.' Quem se deixa carregar, será posto de novo no meio do rebanho — mas agora, com outro coração.",
+    voz: "Tu tentaste voltar sozinho, mas Eu não te espero no templo — Eu saio ao teu encontro no deserto. Não te repreendo por teres caído. Me alegro porque hoje Eu te reencontro.",
+    resistencia: "Quando recusas ser achado, tornas-te ainda mais perdido. Quem insiste em parecer forte, fecha as portas para o toque da graça.",
+    pratica: "Permite-te ser achado. Não fujas, não te escondas. Confessa, mesmo em silêncio: 'Senhor, sou Teu. Perdido, cansado, mas Teu. Se vires valor em mim, leva-me de volta.'",
+    keyword: "OVELHA"
+  },
+  {
+    num: 19, archetype: "O Cordeiro", interaction: "Confronto", symbol: "Lobo",
+    verse: "Eu vos envio como ovelhas no meio de lobos.",
+    ref: "Mateus 10:16",
+    latente: "Tens evitado o conflito, fingindo que é sabedoria. Mas há presenças em tua vida que devoram tua paz, teus limites, tua integridade. E ao te calares, permites que o lobo se alimente. O Cristo que é Cordeiro não foge — Ele enfrenta sem deixar de ser puro.",
+    visita: "Estás sendo colocado frente a algo ou alguém que precisa ser nomeado. Não se trata de agressividade, mas de firmeza. Não serás violento — mas também não serás cúmplice. O Cordeiro em ti sabe quando chega a hora de dizer: 'basta'.",
+    caminho: "Ser Cordeiro não é ser fraco. Cristo se deixou ferir, mas nunca se deixou dominar. Há lobos disfarçados de conselhos, de amizades, de promessas. Hoje, o chamado é para discernir — e confrontar, se for preciso.",
+    voz: "Tu me segues com cânticos, mas te calas diante do lobo. Acaso tua fidelidade é apenas para o altar? Não te enviei para ser devorado, mas para que sejas sinal de outro Reino — onde a ovelha não foge mais.",
+    resistencia: "Se evitas o confronto por medo de perder, já perdeste a ti mesmo. O silêncio diante da mentira é acordo.",
+    pratica: "Examina tua vida. Há algum 'lobo' que tens alimentado com tua omissão? Reza hoje com clareza: 'Senhor, dá-me coragem para não ceder ao predador — e sabedoria para não me tornar igual a ele.'",
+    keyword: "LOBO"
+  },
+  {
+    num: 20, archetype: "O Cordeiro", interaction: "Cura", symbol: "Fonte",
+    verse: "Pois saía dele uma força que curava a todos.",
+    ref: "Lucas 6:19",
+    latente: "Há dores tuas que não se explicam — não têm nome, nem diagnóstico, mas latejam. Carregas vazios que se disfarçam com tarefas, com orações sem alma, com silêncio não contemplativo, mas anestésico. O Cordeiro vê. E onde os olhos humanos veem fraqueza, Ele vê sede.",
+    visita: "A presença que te envolve não é de julgamento, mas de ternura radical. O Cordeiro cura não como um médico, mas como um manancial: Ele flui. E essa cura exige de ti apenas uma coisa — presença inteira. Não distraída, não defensiva, mas rendida.",
+    caminho: "Talvez continues sentindo a dor — por um tempo. Mas haverá uma água nova correndo por dentro. A cura de Cristo nem sempre é alívio imediato. Às vezes, é uma reorientação do coração. Voltar à Fonte é reaprender a viver.",
+    voz: "Te inquietas, te agitas, te perdes tentando curar a dor sem mim. Mas a Fonte não está nas margens — está em mim. Se tão somente estendesses a mão, mesmo em silêncio, eu saberia. E teu gesto seria oração.",
+    resistencia: "Toda dor ignorada se transforma em couraça. E toda couraça impede que o toque chegue. Quem se recusa a beber da Fonte acaba cavando poços secos.",
+    pratica: "Hoje, pare. Apenas pare. Sente a dor sem tentar explicá-la. Apresenta-a como está, sem filtro. Ora: 'Senhor, se há em mim sede que nem sei nomear, sê Tu minha água. Cura o que em mim endureceu.'",
+    keyword: "FONTE"
+  },
+  {
+    num: 21, archetype: "O Cordeiro", interaction: "Silêncio", symbol: "Areia",
+    verse: "Mas Jesus, inclinando-se, escrevia com o dedo na terra.",
+    ref: "João 8:6",
+    latente: "Há momentos em que esperas respostas, julgamentos, explicações. Teu coração quer ouvir uma sentença, uma direção clara. Mas o Cordeiro, manso, curva-se e escreve na areia. Ele não se apressa — porque o tempo do céu não obedece ao desespero humano.",
+    visita: "Estás diante de um impasse, ou de um juízo que te cerca. Há vozes te pressionando — externas ou internas. E esperas que Deus fale como um juiz. Mas Ele age como um Cordeiro: curva-se, e escreve no chão. Hoje, a lição não virá por palavras, mas por gesto — e por silêncio.",
+    caminho: "És convidado a inclinar-te também. A sair da postura rígida de acusador ou de réu. A baixar as armas da mente, e ler o que está sendo escrito na areia — aquilo que pode se apagar, sim, mas que neste instante carrega um sentido eterno.",
+    voz: "Todos gritavam, mas eu escrevia. Tu queres ouvir um sim ou um não — mas há coisas que só entenderás quando aprenderes a ouvir o que o silêncio revela. Inclina-te comigo. Olha mais perto.",
+    resistencia: "O ruído interno se torna uma prisão. Quem não tolera o silêncio corre atrás de palavras que não nutrem.",
+    pratica: "Retira-te hoje por um momento. Senta em silêncio, com o coração aberto, e imagina o Mestre escrevendo na areia do teu dia. Ora: 'Senhor, se escreves no chão da minha alma, dá-me olhos para ver.'",
+    keyword: "AREIA"
+  },
+  {
+    num: 22, archetype: "O Cordeiro", interaction: "Multiplicação", symbol: "Voz",
+    verse: "Tomou os cinco pães e os dois peixes, ergueu os olhos ao céu, deu graças e partiu-os.",
+    ref: "Mateus 14:19",
+    latente: "A tua voz tem sido calada por um senso de escassez. Dizes a ti mesmo: 'Não é suficiente', 'Não sou capaz', 'Não tenho o que oferecer'. Mas o Cordeiro, manso e atento, não desprezou o pouco. Ele tomou o que havia, ergueu os olhos e o céu respondeu.",
+    visita: "Estás sendo chamado a oferecer algo que julgavas pequeno. Talvez tua palavra, teu gesto, tua escuta, teu silêncio inspirado. Hoje, há uma multidão invisível em volta de ti — carente de algo que só tu podes dar. E o milagre virá não da quantidade, mas da entrega confiante.",
+    caminho: "Fala. Parte. Oferece. O que tens é pouco, mas não é inútil. Tua voz, ainda que tímida, se torna voz do céu quando é levantada com gratidão e fé. Multiplica-se o que é dito com verdade.",
+    voz: "Não me perguntes quantos pães tens. Pergunta-me apenas se posso usá-los. Abre tua mão, ergue teus olhos, entrega o que tens — e verás que tua voz alimentará mais do que pensavas.",
+    resistencia: "O medo da insuficiência bloqueia o fluxo da graça. Quem guarda por medo de faltar, verá a escassez crescer.",
+    pratica: "Escolhe hoje algo para ofertar, ainda que pareça pequeno. Escreve ou fala algo que edifique, mesmo que ninguém pareça ouvir. Ora: 'Senhor, eis o pouco que tenho. Multiplica-o segundo a Tua misericórdia.'",
+    keyword: "VOZ"
+  },
+  {
+    num: 23, archetype: "O Cordeiro", interaction: "Perda", symbol: "Coração",
+    verse: "Não se turbe o vosso coração. Credes em Deus, crede também em mim.",
+    ref: "João 14:1",
+    latente: "Há algo em ti que foi perdido. Talvez uma pessoa, uma certeza, uma direção. Tens buscado compreender, mas o Cordeiro não responde com explicações. Ele responde com presença. A perda que cortou teu coração é também lugar onde Ele quer habitar.",
+    visita: "O que se foi não define o que virá. Cristo conhece as dores não ditas, as orações interrompidas, os silêncios que sangram. Ele se aproxima quando tudo parece vago, e diz: 'Não se turbe.' Essa palavra não é uma ordem fria — é um chamado a descansar o coração na confiança.",
+    caminho: "Hoje, o convite não é entender, mas repousar. Mesmo que ainda haja lágrimas, o Cordeiro caminha contigo. Ele não exige que estejas forte — apenas que não escondas teu coração d'Ele.",
+    voz: "Não vim tirar tua dor à força — vim partilhá-la contigo. Teu coração é casa onde quero entrar. Se tudo ao redor desmoronou, ainda assim sou tua raiz. Confia-me tua perda.",
+    resistencia: "Ao endurecer teu coração diante da perda, também o fechas à esperança. A dor que não é levada a Deus apodrece em amargura.",
+    pratica: "Revê o que perdeste e onde teu coração se turvou. Entrega isso hoje, mesmo que ainda doa. Diz com sinceridade: 'Senhor, não entendo tudo, mas creio. Acalma meu coração — mesmo em meio à ausência.'",
+    keyword: "CORAÇÃO"
+  },
+  {
+    num: 24, archetype: "O Cordeiro", interaction: "Submissão", symbol: "Cálice",
+    verse: "Meu Pai, se é possível, passe de mim este cálice; contudo, não seja como eu quero, mas como tu queres.",
+    ref: "Mateus 26:39",
+    latente: "Há em ti uma luta silenciosa entre o desejo de evitar a dor e a consciência do que precisa ser assumido. O Cordeiro conhece essa tensão. Ele não nega o sofrimento, nem o espiritualiza de forma ingênua. O cálice não é buscado — é recebido. Submissão, aqui, não é resignação passiva, mas alinhamento consciente entre vontade humana e fidelidade maior.",
+    visita: "Estás diante de algo que não escolheste, mas que te escolheu. A tentação é fugir, negociar, adiar. Mas o Cordeiro ora antes de aceitar — e ao orar, Ele transforma o peso em entrega. Submeter-se não é apagar o próprio querer, mas confiar mesmo quando o querer dói.",
+    caminho: "Ao aceitar o cálice, algo em ti se organiza. Não porque a dor desaparece, mas porque ela deixa de ser caótica. A obediência consciente gera uma paz estranha, que não depende das circunstâncias. O Cordeiro segue adiante não por prazer no sofrimento, mas por fidelidade ao amor que sustenta tudo.",
+    voz: "Não te peço que ames o cálice. Peço apenas que não fujas dele sem me escutar. Quando confias, mesmo tremendo, tua obediência se torna liberdade. Permanece. Eu bebo contigo.",
+    resistencia: "Transformas a submissão em amargura. Carregas o cálice reclamando, e ele pesa o dobro. Ou então finges aceitá-lo, enquanto teu coração continua em fuga.",
+    pratica: "Reconhece hoje qual é o cálice que tens evitado nomear. Não o aceites sem oração. Leva-o a Deus com honestidade. Ora: 'Cordeiro fiel, não te peço que retires o cálice, mas que alinhes meu coração à tua vontade.'",
+    keyword: "CÁLICE"
+  },
+  {
+    num: 25, archetype: "O Cordeiro", interaction: "Vigília", symbol: "Madrugada",
+    verse: "Vigiai e orai, para que não entreis em tentação; o espírito, na verdade, está pronto, mas a carne é fraca.",
+    ref: "Mateus 26:41",
+    latente: "Há em ti um cansaço que não vem do corpo, mas da alma em alerta. A madrugada é o lugar onde a vontade humana enfraquece e as decisões se tornam mais frágeis. O Cordeiro conhece essa hora: quando os amigos dormem, quando o peso se aproxima, quando não há mais distrações.",
+    visita: "Estás num tempo em que pequenas concessões parecem inofensivas. 'Só hoje', 'só um pouco', 'ninguém verá'. Mas o Cordeiro chama à vigília não para acusar, e sim para preservar. A madrugada não exige heroísmo — exige atenção humilde.",
+    caminho: "A vigília não impede o sofrimento, mas impede a dispersão interior. Mesmo que o caminho adiante seja duro, o coração que permaneceu acordado atravessa com mais inteireza. O Cordeiro aceita a solidão da madrugada sem endurecer.",
+    voz: "Não te peço que não sintas cansaço. Peço que não abandones teu posto interior. Permanece comigo nesta hora. A madrugada passa — mas o que nela se decide permanece.",
+    resistencia: "Confundes vigília com esforço excessivo e desistes cedo demais. Dormes espiritualmente antes da crise chegar. E quando o peso se manifesta, já estás disperso.",
+    pratica: "Observa hoje quais momentos te tornam mais vulnerável. Não te condenes por isso — prepara-te. Cria pequenos gestos de vigília: uma pausa, uma oração breve, um retorno consciente ao essencial. Ora: 'Cordeiro atento, guarda-me na madrugada da minha fraqueza.'",
+    keyword: "MADRUGADA"
+  },
+  {
+    num: 26, archetype: "O Cordeiro", interaction: "Purificação", symbol: "Água",
+    verse: "Levantou-se da ceia, tirou a veste, e tomando uma toalha, cingiu-se... e começou a lavar os pés dos discípulos.",
+    ref: "João 13:4–5",
+    latente: "Há em ti uma confusão antiga entre poder e grandeza. Aprendeste que ser elevado é estar acima, comandar, impor. O Cordeiro desfaz essa lógica ajoelhando-se. A água que Ele usa não serve para impressionar, mas para limpar o que toca o chão.",
+    visita: "Talvez estejas buscando mudança sem disposição para descer. Queres ser renovado sem tocar o que está sujo, cansado ou negligenciado. Mas o Cordeiro ensina que a purificação começa quando se aceita servir onde não há glória.",
+    caminho: "Ao te inclinares, algo em ti se reorganiza. A água não apaga o passado — ela o atravessa. A purificação verdadeira não humilha; ela liberta do orgulho silencioso. O Cordeiro não purifica à distância — Ele toca, lava, e devolve dignidade.",
+    voz: "Se não te lavar, não tens parte comigo. Não porque estejas sujo demais, mas porque ainda resistes a descer comigo. Aceita a água. Aceita o gesto. A pureza começa onde o orgulho termina.",
+    resistencia: "Espiritualizas a purificação para não precisar mudar de postura. Falhas em servir porque temes parecer menor.",
+    pratica: "Escolhe hoje um gesto concreto de serviço silencioso. Algo que ninguém verá como grande. Entrega a Deus a necessidade de reconhecimento. Ora: 'Cordeiro humilde, lava o que em mim se impregnou. Ensina-me a servir sem calcular posição.'",
+    keyword: "ÁGUA"
+  },
+  {
+    num: 27, archetype: "O Bom Pastor", interaction: "Ressurreição", symbol: "Nome",
+    verse: "Jesus disse: Maria! Ela, voltando-se, exclamou: Rabôni!",
+    ref: "João 20:16",
+    latente: "Há em ti uma sensação de perda que não é apenas ausência — é desorientação. Algo terminou, algo foi enterrado, e mesmo assim teu coração ainda procura. O Bom Pastor conhece esse estado: quando a vida continua, mas o sentido parece fora do lugar.",
+    visita: "O chamado não vem como anúncio grandioso. Vem simples, direto, pessoal. O Bom Pastor não grita para a multidão quando quer restaurar alguém — Ele chama pelo nome. E quando o nome é pronunciado, a realidade muda de posição: o que parecia fim revela-se transição.",
+    caminho: "Ao reconhecer a voz, algo em ti desperta. A dor não é apagada, mas perde o domínio. A ressurreição que o Pastor oferece não ignora o luto — ela o atravessa com presença. Seguir novamente começa com esse gesto mínimo: voltar-se ao ouvir o próprio nome.",
+    voz: "Eu te chamo como te conheço, não como te perdeste. Quando respondes, não é o passado que retorna — é a vida que se reposiciona. Vem. Ainda há caminho.",
+    resistencia: "Confundes ressurreição com retorno ao que era antes. E por não reconhecer a nova forma da vida, permaneces preso ao túmulo vazio.",
+    pratica: "Silencia hoje por um momento. Presta atenção ao modo como és chamado — por Deus, não pelos rótulos. Ora: 'Bom Pastor, chama-me como me vês. Ensina-me a reconhecer tua voz mesmo quando estou de luto.'",
+    keyword: "NOME"
+  },
+  {
+    num: 28, archetype: "O Bom Pastor", interaction: "Encontro", symbol: "Palavra",
+    verse: "As minhas ovelhas ouvem a minha voz; eu as conheço, e elas me seguem.",
+    ref: "João 10:27",
+    latente: "Há muitas palavras te cercando, mas poucas te alcançam. Opiniões, conselhos, ruídos — todos disputam tua atenção. O Bom Pastor não compete em volume; Ele fala de modo reconhecível. O encontro acontece quando uma Palavra atravessa o ruído e te chama por dentro.",
+    visita: "Este é um tempo de escuta seletiva. A Palavra que vem do Pastor não confunde, não humilha, não fragmenta. Ela orienta sem violência e corrige sem esmagar. Quando a reconheces, não precisas de garantias externas: o encontro se confirma no alinhamento interior.",
+    caminho: "Seguir a Palavra do Pastor não elimina riscos, mas dá direção. Ela não promete atalhos, apenas companhia fiel. À medida que respondes, a escuta se aprofunda — e o que antes era ruído perde autoridade.",
+    voz: "Não te chamo para decifrar todas as vozes. Chamo-te para reconhecer a minha. Quando me ouves, o caminho se revela passo a passo. Segue. Eu falo enquanto caminhamos.",
+    resistencia: "Buscas confirmação infinita e adias a resposta. Confundes prudência com indecisão. E ao tentar ouvir todas as vozes, deixas de seguir qualquer uma.",
+    pratica: "Reduz hoje o excesso de informação. Escolhe um momento breve de escuta atenta. Ora: 'Bom Pastor, afina meu ouvido para tua Palavra. Que eu reconheça tua voz mesmo quando outras prometem mais.'",
+    keyword: "PALAVRA"
+  },
+  {
+    num: 29, archetype: "O Bom Pastor", interaction: "Confronto", symbol: "Escândalo",
+    verse: "Bem-aventurado é aquele que não se escandaliza de mim.",
+    ref: "Mateus 11:6",
+    latente: "Há em ti uma expectativa silenciosa sobre como Deus deveria agir. Esperas coerência com tuas imagens, suavidade com teus limites, previsibilidade com teus medos. O Bom Pastor, porém, não se molda às projeções do rebanho. Quando Ele confronta, o faz para revelar onde a fé se tornou costume.",
+    visita: "Este é um tempo em que algo em Cristo te incomoda. Uma palavra, um gesto, uma exigência que não se encaixa no que esperavas. O Pastor não recua diante do desconforto — Ele o utiliza como instrumento de clarificação. Nem toda perturbação é ataque; algumas são convite à maturidade.",
+    caminho: "Se atravessares o escândalo sem endurecer, tua fé se tornará mais honesta. Menos dependente de aplauso, mais enraizada na verdade. O Bom Pastor continua guiando mesmo quando decepciona expectativas.",
+    voz: "Não te escandalizes quando não correspondo às tuas imagens. Eu não vim confirmar teus limites, mas conduzir-te além deles. Permanece comigo mesmo quando não me entendes.",
+    resistencia: "Transformas o escândalo em justificativa para afastamento. Selecionas apenas os aspectos do Evangelho que te confortam. E assim segues uma versão reduzida do Pastor.",
+    pratica: "Identifica hoje o ponto onde tens resistido por incômodo. Não o descartes apressadamente. Pergunta o que ele revela sobre tuas expectativas. Ora: 'Bom Pastor, guarda-me do escândalo que endurece.'",
+    keyword: "ESCÂNDALO"
+  },
+  {
+    num: 30, archetype: "O Bom Pastor", interaction: "Cuidado", symbol: "Feridas",
+    verse: "E Jesus, estendendo a mão, tocou-o, dizendo: Quero; sê limpo.",
+    ref: "Mateus 8:3",
+    latente: "Há feridas em ti que não pedem explicação, apenas cuidado. Algumas foram abertas por quedas, outras por palavras, outras pelo tempo. O Bom Pastor não te apressa a superar — Ele se aproxima para tratar. Cuidar não é apagar a marca, mas impedir que ela infeccione.",
+    visita: "Este é um tempo de acolhimento do que dói sem culpa. O Pastor não exige desempenho de quem sangra. Ele reconhece limites, ajusta o passo, protege o que ainda está sensível. O cuidado verdadeiro não expõe a ferida — ele a resguarda até que possa cicatrizar.",
+    caminho: "Ao aceitar o cuidado, tua relação com a dor muda. Ela deixa de ser identidade e passa a ser processo. O Bom Pastor não te define pela ferida, mas pelo valor que ela não conseguiu apagar.",
+    voz: "Não te peço que sejas forte agora. Peço apenas que não te escondas. Deixa-me cuidar do que foi ferido. O rebanho não avança abandonando os machucados.",
+    resistencia: "Confundes cuidado com dependência e evitas ajuda. Forças passos antes da hora e reabres o que estava fechando.",
+    pratica: "Identifica hoje onde tens seguido sem estar curado. Dá espaço para o cuidado, mesmo que isso reduza o ritmo. Ora: 'Bom Pastor, ensina-me a receber cuidado sem vergonha e a respeitar o tempo da minha cura.'",
+    keyword: "FERIDAS"
+  },
+  {
+    num: 31, archetype: "O Bom Pastor", interaction: "Direção", symbol: "Caminho",
+    verse: "Eu sou o caminho, a verdade e a vida.",
+    ref: "João 14:6",
+    latente: "Há em ti uma sensação de deslocamento. Não é exatamente perda — é falta de orientação clara. Sabes andar, mas não sabes para onde. O Bom Pastor não oferece mapas detalhados; Ele oferece direção viva. O caminho não se revela todo de uma vez — revela-se à medida que é trilhado.",
+    visita: "Este é um tempo de escolha simples e contínua. Não te é pedido que vejas longe, apenas que dês o próximo passo correto. O Pastor caminha à frente, mas também caminha ao lado. A direção se confirma menos por certeza absoluta e mais por uma paz que acompanha o movimento.",
+    caminho: "Ao seguires, o medo diminui, mesmo que as dúvidas permaneçam. O Bom Pastor não elimina encruzilhadas — Ele as atravessa contigo. Com o tempo, o caminho deixa de ser apenas rota e se torna formação interior.",
+    voz: "Não te apresses a entender tudo antes de andar. Segue-me. O caminho se esclarece nos passos dados com fidelidade. Enquanto caminhas comigo, não estás perdido.",
+    resistencia: "Paralisas esperando garantias que não virão. Confundes prudência com imobilidade. E ao não escolher caminho algum, permites que outros escolham por ti.",
+    pratica: "Escolhe hoje um passo pequeno, mas verdadeiro. Não busques o trajeto inteiro — busca coerência no agora. Ora: 'Bom Pastor, guia meus passos quando minha visão é curta.'",
+    keyword: "CAMINHO"
+  },
+  {
+    num: 32, archetype: "O Bom Pastor", interaction: "Voz", symbol: "Chamado",
+    verse: "Quando leva para fora todas as suas ovelhas, vai adiante delas, e elas o seguem, porque conhecem a sua voz.",
+    ref: "João 10:4",
+    latente: "Há em ti um chamado que não soa como ordem, mas como reconhecimento. Não é uma voz estranha — é familiar, ainda que exija mudança. O Bom Pastor não convoca pelo medo nem pela urgência artificial. Sua voz chama a partir de um lugar onde tua identidade já foi vista.",
+    visita: "Este é um tempo de distinguir vozes. Nem toda convocação vem do Pastor; algumas vêm da ansiedade, outras do desejo de aprovação. A voz verdadeira não te fragmenta — ela te reúne. Quando a reconheces, o movimento nasce sem violência.",
+    caminho: "Ao atender ao chamado, o ruído começa a perder força. O Bom Pastor não promete ausência de vozes concorrentes, mas garante que a sua permanecerá audível. Com o tempo, o chamado deixa de ser evento e se torna relação contínua.",
+    voz: "Não te chamo para te perderes em mim, mas para te encontrares comigo. Se reconheces minha voz, confia. Eu caminho à frente — e não te abandono atrás.",
+    resistencia: "Ignoras o chamado por medo do desconhecido. Confundes familiaridade com comodidade. E assim permanecess onde estás, mesmo sabendo que já não é lugar de vida.",
+    pratica: "Presta atenção hoje às vozes que te movem. Pergunta: qual delas me reúne por dentro? Segue essa. Ora: 'Bom Pastor, afina meu ouvido para tua voz e dá-me coragem para responder.'",
+    keyword: "CHAMADO"
+  },
+  {
+    num: 33, archetype: "O Bom Pastor", interaction: "Correção", symbol: "Vara",
+    verse: "O Senhor é o meu pastor; nada me faltará... O teu bordão e o teu cajado me consolam.",
+    ref: "Salmos 23:1–4",
+    latente: "Há em ti um afastamento discreto, quase imperceptível. Não foi ruptura, nem revolta — foi distração, desgaste, excesso de peso. O Bom Pastor reconhece esse tipo de desvio. Ele não te chama de rebelde. Tu és a ovelha que se afastou sem perceber — e o cajado d'Ele não fere, mas redireciona.",
+    visita: "A correção que chega não vem como acusação. Ela vem como busca. O Pastor não grita do alto do monte exigindo retorno — Ele caminha em tua direção. Ser corrigido aqui não é ser exposto, mas ser encontrado.",
+    caminho: "Quando o Pastor te alcança, algo se alinha por dentro. Não porque tudo foi resolvido, mas porque já não estás sozinho no desvio. A correção acontece no reencontro. Voltar não é humilhação — é alívio.",
+    voz: "Não te perdi de vista quando te afastaste. Fui atrás de ti porque ainda me importas. Não te trago de volta à força — te coloco nos ombros para que descanses. Volta comigo.",
+    resistencia: "Confundes correção com reprovação. Escondes-te por vergonha quando deverias permitir ser encontrado.",
+    pratica: "Reconhece hoje onde tens te afastado sem perceber. Não te condenes por isso. Permite ser encontrado. Ora: 'Bom Pastor, se me desviei, vem ao meu encontro. Não me deixes caminhar sozinho quando já estou cansado.'",
+    keyword: "VARA"
+  },
+  {
+    num: 34, archetype: "O Bom Pastor", interaction: "Proteção", symbol: "Vale",
+    verse: "Ainda que eu ande pelo vale da sombra da morte, não temerei mal algum, porque tu estás comigo.",
+    ref: "Salmos 23:4",
+    latente: "Há em ti um medo que não consegues nomear completamente. Uma sombra que paira sobre decisões, relacionamentos, o futuro. O vale não é metáfora — é real: os momentos escuros onde a visão falha e a fé parece frágil. Mas o Bom Pastor não te promete ausência de vales — promete presença dentro deles.",
+    visita: "Estás atravessando uma zona de incerteza. Não há clareza completa, não há garantia visível. Mas o Pastor caminha no vale contigo — não na frente, não atrás, mas ao lado. Sua proteção não elimina o perigo; ela assegura que não estás sozinho nele.",
+    caminho: "Sair do vale exige que continues andando — não que esperes que ele desapareça. O Bom Pastor protege o movimento, não a paralisia. E ao caminhar protegido, tua coragem cresce.",
+    voz: "Eu andei por vales antes que tu existisses. Conheço cada sombra, cada pedra, cada silêncio que assusta. Não te envio — venho contigo. E o bastão que carrego afasta o que tenta te devorar.",
+    resistencia: "Paralisas no vale por medo de avançar para o desconhecido. Ou corres tão rápido que não percebes a proteção ao teu lado.",
+    pratica: "Hoje, nomeia o vale que estás atravessando. Não o minimize, não o dramatize. Apenas reconhece que não estás só. Ora: 'Bom Pastor, sê minha companhia no vale. Que Tua presença seja maior que meu medo.'",
+    keyword: "VALE"
+  },
+  {
+    num: 35, archetype: "O Bom Pastor", interaction: "Busca", symbol: "Deserto",
+    verse: "Então Jesus foi levado pelo Espírito ao deserto.",
+    ref: "Mateus 4:1",
+    latente: "Há em ti uma zona árida — não de pecado, mas de busca. O Espírito pode ter te levado ao deserto, não como punição, mas como preparação. O Bom Pastor conhece o deserto por dentro: o silêncio longo, a ausência de aplausos, a fome real. Ali é onde as buscas superficiais morrem.",
+    visita: "A busca que o deserto exige não é por alívio, mas por essência. No silêncio árido, as vozes que te enganavam ficam mais fáceis de discernir. O Bom Pastor não te abandona no deserto — Ele busca o que em ti ainda não sabe ser encontrado.",
+    caminho: "Se permaneceres no deserto sem desespero, sairás transformado. Não mais seduzido pelos atalhos. O Bom Pastor busca em ti o que só o deserto revela: a fé nua, o coração sem ornamentos.",
+    voz: "Eu te trouxe ao deserto porque o que buscas não estava onde estavas. Aqui, o supérfluo cai. Aqui, aprendes que Eu basto. Fica comigo até que a busca te transforme.",
+    resistencia: "Tenta sair do deserto antes do tempo, buscando conforto prematuro. E com isso, repete os ciclos que te trouxeram até aqui.",
+    pratica: "Aceita hoje que estás num tempo de busca, não de chegada. Não forces respostas que ainda não maduraram. Ora: 'Bom Pastor, guia-me no deserto. Que minha busca me leve a Ti — e não a mais ilusões.'",
+    keyword: "DESERTO"
+  },
+  {
+    num: 36, archetype: "O Bom Pastor", interaction: "Restauração", symbol: "Pasto",
+    verse: "Ele me faz repousar em pastos verdejantes, guia-me mansamente a águas tranquilas.",
+    ref: "Salmos 23:2",
+    latente: "Há em ti um cansaço profundo que não é resolvido por descanso físico. A alma exausta precisa de restauração — não apenas de pausa. O Bom Pastor conhece a diferença entre quem precisa de ação e quem precisa de pasto verde.",
+    visita: "Estás sendo convidado a soltar o controle. A confiar que o mundo continuará sem tua vigilância constante. O Bom Pastor não te restaura no meio da correria — Ele te leva a um lugar de tranquilidade. Mas tu precisas aceitar ir.",
+    caminho: "Ao repousares verdadeiramente, algo se reorganiza em ti. Perspectivas que pareciam impossíveis ficam mais claras. A bondade e a misericórdia que o Pastor oferece chegam nas águas tranquilas — quando paras o suficiente para beber.",
+    voz: "Eu te crisei para o trabalho, mas não para o esgotamento. O pasto verde é meu presente para quem confia. Vem. Deita. Bebe. Deixa que Eu recomponha o que foi consumido.",
+    resistencia: "Confundes descanso com fraqueza e restauração com desperdício. Corres até o esgotamento e depois te surpreendes com a secura.",
+    pratica: "Hoje, dá-te permissão para descansar sem culpa. Faz algo que genuinamente restaura — não que apenas distrai. Ora: 'Bom Pastor, leva-me ao pasto verde. Restaura o que em mim foi consumido pelo excesso.'",
+    keyword: "PASTO"
+  },
+  {
+    num: 37, archetype: "O Bom Pastor", interaction: "Confiança", symbol: "Noite",
+    verse: "O Senhor é o meu pastor; nada me faltará.",
+    ref: "Salmos 23:1",
+    latente: "Há momentos em que a noite parece longa demais. Quando o sono não vem, quando a mente trabalha contra ti, quando tudo parece incerto. O Bom Pastor cuida do rebanho mesmo na noite — especialmente na noite. A confiança que Ele pede não é ausência de dúvida, mas decisão de continuar mesmo com ela.",
+    visita: "Esta noite é o lugar onde a confiança é formada. Não pela certeza, mas pela escolha repetida de não se entregar ao desespero. O Pastor permanece acordado enquanto descansas. E a promessa que sustenta tudo é simples: 'Nada me faltará.'",
+    caminho: "A confiança construída nas noites difíceis é a mais sólida. Não é fé de clima favorável — é fé forjada no escuro. O Bom Pastor não remove a noite; Ele habita nela contigo.",
+    voz: "Eu velo quando tu dormes. Cuido quando tu descansas. Não precisas vigiar por Mim — Eu vigio por ti. Confia no escuro como confias na luz. Eu sou o mesmo nos dois.",
+    resistencia: "Tua ansiedade noturna revela onde a confiança ainda não chegou. Tentando controlar o que só Deus pode guardar, te exaustes sem resultado.",
+    pratica: "Esta noite, antes de dormir, entrega conscientemente ao Pastor o que te preocupa. Não resolvas — entrega. Ora: 'Bom Pastor, guarda o que não posso guardar. Que eu repouse na Tua vigilância.'",
+    keyword: "NOITE"
+  },
+  {
+    num: 38, archetype: "O Bom Pastor", interaction: "Unidade", symbol: "Rebanho",
+    verse: "Tenho outras ovelhas que não são deste aprisco; também a essas me cumpre guiar... e haverá um só rebanho e um só pastor.",
+    ref: "João 10:16",
+    latente: "Há em ti uma tendência ao isolamento espiritual. Talvez te sintas diferente do rebanho, incompreendido, solitário na tua jornada. Ou talvez julgues que teu caminho é mais verdadeiro que o dos outros. O Bom Pastor não tem rebanho de um — Ele reúne.",
+    visita: "Estás sendo chamado a reconhecer que não caminhas sozinho. Há outros que ouvem a mesma Voz, mesmo que em idiomas diferentes. O Pastor que cuida de ti cuida de muitos. A unidade não é uniformidade; é confluência em torno da mesma Presença.",
+    caminho: "Ao te abrires para o rebanho, tua fé se enriquece. O que te falta, outro carrega. O que tu tens, outro precisa. O Bom Pastor constrói o rebanho com diversidade — e nessa diversidade, revela mais de Si.",
+    voz: "Meu rebanho é maior do que imaginas. Há ovelhas que nunca viste que ouvem Minha voz. Não sejas guardião de quem pertence a Mim — aprende a reconhecer Minha presença nos outros.",
+    resistencia: "Ao julgares quem merece pertencer ao rebanho, assumes um papel que não é teu. E ao te isolares, empobreces tua própria caminhada.",
+    pratica: "Hoje, pensa em alguém cuja fé te parece diferente da tua. Vê se há algo do Pastor nela que tu ainda não consegues reconhecer em ti. Ora: 'Bom Pastor, abre meus olhos para o Teu rebanho.'",
+    keyword: "REBANHO"
+  },
+  {
+    num: 39, archetype: "O Bom Pastor", interaction: "Descanso", symbol: "Ombros",
+    verse: "E, achando-a, a põe sobre os seus ombros, cheio de alegria.",
+    ref: "Lucas 15:5",
+    latente: "Tens carregado teus próprios passos de volta com muita força. Insistes em retornar por méritos, em parecer capaz, em demonstrar que a queda foi exceção. Mas o Bom Pastor não espera que a ovelha perdida encontre o caminho sozinha — Ele a carrega.",
+    visita: "Hoje, o convite é para pousar. Para deixar que o Pastor te coloque nos ombros — que são mais largos que qualquer peso que trazes. O descanso que Ele oferece não é inatividade — é cessação da luta desnecessária.",
+    caminho: "Ao aceitares ser carregado, a alegria do Pastor se torna também a tua. Não a alegria do esforço recompensado, mas a da graça recebida. Os ombros que te sustentam são os mesmos que carregaram a cruz.",
+    voz: "Tu queres voltar caminhando. Mas Eu quero que voltes descansando. Não porque sejas fraco — mas porque Eu me alegro em te carregar. Deixa Meus ombros fazerem o que foram feitos para fazer.",
+    resistencia: "Recusas ser carregado por orgulho disfarçado de humildade. Dizes que não mereces — mas na verdade, temes depender.",
+    pratica: "Hoje, pratica a rendição consciente. Identifica um peso que tens carregado sozinho e que podias entregar. Ora: 'Bom Pastor, deixa-me pousar nos Teus ombros. Que Tua alegria em me encontrar seja maior que meu orgulho.'",
+    keyword: "OMBROS"
+  },
+  {
+    num: 40, archetype: "O Mestre", interaction: "Cura", symbol: "Mãos",
+    verse: "Jesus, estendendo a mão, tocou-o, dizendo: Quero. Fica limpo.",
+    ref: "Mateus 8:3",
+    latente: "Há um trabalho em ti que parou — não por falta de vontade, mas por ferida invisível. Tuas mãos fazem gestos, mas o coração que os anima está cansado. O Mestre vê não apenas o que fazes com as mãos, mas o que tuas mãos não conseguem mais fazer sozinhas.",
+    visita: "Este é um tempo em que o Mestre se aproxima do que está paralisado em ti. Talvez seja uma habilidade esquecida, uma missão interrompida, um dom que deixaste de exercer. Ele não te cobra — Ele estende a mão. E ao fazê-lo, convida tuas mãos a voltarem à vida.",
+    caminho: "Mãos curadas precisam ser usadas. A restauração que o Mestre traz não é para guardar — é para exercer. O que foi paralisado por dor, vergonha ou derrota pode voltar a agir.",
+    voz: "Eu não curo para que fiques parado. Curo para que voltes a tocar o mundo com Minha intenção. Tuas mãos são extensão do Meu amor. Estende-as — e verás o que ainda pode ser feito.",
+    resistencia: "Ao recusares a cura, mantens a paralisação como identidade. Dizes: 'Não sou mais capaz' — e isso vira profecia cumprida.",
+    pratica: "Hoje, abre literalmente as mãos — palmas voltadas para cima. Fica assim por um momento, em silêncio. Depois ora: 'Mestre, cura o que paralisou em mim. Que minhas mãos voltem a servir com o Teu toque.'",
+    keyword: "MÃOS"
+  },
+  {
+    num: 41, archetype: "O Mestre", interaction: "Silêncio", symbol: "Areia",
+    verse: "Mas Jesus, inclinando-se, escrevia com o dedo na terra.",
+    ref: "João 8:6",
+    latente: "Há um julgamento ao teu redor — vozes que exigem posição, decisão, sentença. E tu esperas que o Mestre fale alto, que resolva com força, que ponha fim ao impasse. Mas Ele se inclina e escreve na areia. O silêncio d'Ele não é omissão — é uma linguagem que poucos sabem ler.",
+    visita: "Estás sendo chamado a sair da posição de acusador ou de réu. Nem sempre o mais sábio é aquele que fala mais alto. O Mestre ensina com o gesto, com a pausa, com o traço no chão. Hoje, o que precisa ser dito talvez não precise de palavras.",
+    caminho: "Ao escolheres o silêncio como linguagem, desconcertarás quem esperava confronto. As acusações perdem força quando não encontram reação. O Mestre não escreveu na pedra — escreveu na areia: temporário, mas suficiente.",
+    voz: "Não me apresso porque sei o que está escrito no coração de cada um. Enquanto eles gritavam, eu escrevia. O silêncio não era fraqueza — era espera pelo momento em que a verdade falaria sozinha.",
+    resistencia: "Ao insistires em te defender verbalmente, alimentas o ciclo do julgamento. Cada palavra desnecessária te enreda mais no jogo que não é teu.",
+    pratica: "Hoje, resiste ao impulso de responder imediatamente a uma provocação. Espera. Observa. Ora: 'Mestre, ensina-me a escrever na areia quando todos exigem que eu grave em pedra.'",
+    keyword: "AREIA"
+  },
+  {
+    num: 42, archetype: "O Mestre", interaction: "Multiplicação", symbol: "Casa",
+    verse: "Disse-lhe: Vai para tua casa, para os teus, e conta-lhes as grandes coisas que o Senhor te fez.",
+    ref: "Marcos 5:19",
+    latente: "O milagre que recebes não é só teu. O Mestre não te restaura para que guardes a transformação em silêncio. Ele te envia de volta à tua casa — ao teu contexto, às tuas relações, ao teu chão. A multiplicação começa ali: no testemunho simples, no relato honesto.",
+    visita: "Há pessoas na tua vida que precisam do que aconteceu contigo. Não do teu discurso, não da tua doutrina — mas da tua história transformada. O Mestre multiplica através de vidas concretas. O que viveste em silêncio precisa começar a falar — primeiro em casa.",
+    caminho: "A multiplicação que o Mestre opera começa sempre no mais próximo. Não no palco, mas na mesa. E é exatamente aí que o testemunho tem mais poder — onde sabem de onde vieste.",
+    voz: "Não te enviou para proclamar nos templos — te enviei para casa. Porque é lá que a mudança mais importa. Lá, sabem quem eras. E ao verem quem te tornaste, a glória não é tua — é Minha.",
+    resistencia: "Ao escapares da tua casa em busca de palcos maiores, esqueces que o maior milagre é o mais próximo.",
+    pratica: "Hoje, pensa em alguém na tua casa que precisa saber o que Deus fez em ti. Não prega — conta. Com humildade e verdade. Ora: 'Mestre, multiplica em minha casa o que fizeste em mim.'",
+    keyword: "CASA"
+  },
+  {
+    num: 43, archetype: "O Mestre", interaction: "Perda", symbol: "Cego",
+    verse: "E Jesus parou e mandou chamá-lo. E chamaram o cego, dizendo-lhe: Tem bom ânimo, levanta-te; ele te chama.",
+    ref: "Marcos 10:49",
+    latente: "Há algo que perdeste a capacidade de ver. Não necessariamente com os olhos físicos — mas com os olhos do coração. Uma visão de futuro que escureceu, uma esperança que se apagou. O cego de Jericó não desistiu de clamar, mesmo quando o mundo mandava calar.",
+    visita: "Hoje, o Mestre para diante da tua cegueira. Não para te envergonhar, mas para te perguntar: 'O que queres que te faça?' É uma pergunta que exige honestidade. O que queres ver de novo? Nomeia. Clama. Ele ouve mesmo quando outros te mandam silenciar.",
+    caminho: "A visão restaurada pelo Mestre não é apenas retorno ao que era. É nova capacidade de ver o que antes estava escondido. Quem era cego e viu, vê diferente de quem nunca perdeu a visão.",
+    voz: "Tu clamavas e o mundo mandava calar. Mas Eu parei por tua causa. Não porque eras o mais visível — porque eras o mais honesto na tua necessidade. Pergunto-te agora: o que queres que Eu te faça?",
+    resistencia: "Ao desistires de clamar, aceitas a cegueira como destino. Confundes humildade com resignação e fé com passividade.",
+    pratica: "Hoje, formula com clareza o que tens perdido de vista. Não generalizes — sê específico. Depois ora em voz alta: 'Mestre, que eu volte a ver. Que esta cegueira não seja meu destino.'",
+    keyword: "CEGO"
+  },
+  {
+    num: 44, archetype: "O Mestre", interaction: "Confronto", symbol: "Ouro",
+    verse: "Aconselho-te que de mim compres ouro refinado pelo fogo, para que te enriqueças.",
+    ref: "Apocalipse 3:18",
+    latente: "Há em ti uma riqueza aparente que esconde pobreza real. Conquistas visíveis, aprovação social, certezas construídas com esforço. O Mestre não nega o valor do que acumulastes — mas confronta: de que metal é feito? O ouro verdadeiro não é o que brilha por superfície, mas o que sobreviveu ao fogo.",
+    visita: "Este confronto não é destruição — é refinamento. O Mestre não compra teu ouro falso com palavras suaves. Ele aponta o que precisa ser fundido de novo. E o desconforto que sentes agora é o calor da fornalha — não punição, mas processo.",
+    caminho: "Após o fogo, o que resta é mais valioso do que tudo que havia antes. A fé refinada não precisa de aprovação externa — ela sabe o que é. O caráter formado pelo confronto honesto é mais rico do que qualquer reputação construída.",
+    voz: "Tua riqueza aparente não Me engana. Eu vejo o que está por baixo do brilho. Mas não te confronto para te empobrecer — ofereço-te ouro real. Ouro que só existe depois que o fogo fez seu trabalho.",
+    resistencia: "Ao fugires do confronto, proteges um ouro que apodrece. Insistes em valores que não foram testados e certezas que não sobreviveriam à prova.",
+    pratica: "Identifica hoje uma área da tua vida onde o brilho é mais aparência que substância. Não te acuses — apenas observa. Ora: 'Mestre, refina o que em mim ainda é falso brilho.'",
+    keyword: "OURO"
+  },
+  {
+    num: 45, archetype: "O Mestre", interaction: "Cura", symbol: "Manto",
+    verse: "E rogavam-lhe que lhes deixasse tocar apenas a orla do seu manto; e todos os que o tocavam ficavam curados.",
+    ref: "Mateus 14:36",
+    latente: "Há uma cura que não exige grandiosidade — apenas aproximação. Não precisas de um encontro dramático, de uma experiência extraordinária. Basta tocar a orla — a borda mais simples do que é sagrado. O Mestre não exige credenciais para curar; exige apenas o gesto de quem se aproxima com fé.",
+    visita: "Hoje, o Mestre passa perto. Não com anúncios nem com convocações — Ele simplesmente está presente. A cura que buscas talvez não precise de grandes rituais. Talvez precise apenas de um momento de toque honesto: alma a alma, fé a Presença.",
+    caminho: "Quem tocou a orla do manto não precisou mais explicar sua cura. A experiência falava por si. A cura que o Mestre oferece pelo contato simples é completa — não parcial, não provisória.",
+    voz: "Muitos me seguiam, mas poucos Me tocavam. Havia diferença entre estar perto e se aproximar com intenção. Tu és convidado não a seguir de longe, mas a tocar — mesmo que seja apenas a borda do que sou.",
+    resistencia: "Ao manteres distância por indignidade imaginada, privas-te da cura que está ao alcance. Esperas ser digno antes de te aproximar — mas a dignidade não precede o toque; ela nasce dele.",
+    pratica: "Hoje, faz um gesto simples de aproximação espiritual. Pode ser uma oração breve, um versículo lido com atenção, um momento de silêncio contemplativo. Ora: 'Mestre, deixa-me tocar a orla do Teu manto.'",
+    keyword: "MANTO"
+  },
+  {
+    num: 46, archetype: "O Mestre", interaction: "Silêncio", symbol: "Poço",
+    verse: "Aquele que beber da água que Eu lhe der nunca mais terá sede.",
+    ref: "João 4:14",
+    latente: "Há um poço dentro de ti que foi fechado — por vergonha, por dor, por anos de silêncio forçado. O Mestre se senta à beira desse poço. Não com pressa, não com julgamento, mas com a paciência de quem sabe que há água ali. Ele não exige que abras tudo de uma vez.",
+    visita: "O silêncio que o Mestre oferece à beira do poço não é vazio. É o tipo de presença que permite que o fundo da alma suba à superfície. Hoje, a visita não será de grandes revelações, mas de escuta profunda. Ele te faz perguntas que abrem o que estava fechado.",
+    caminho: "À medida que o silêncio se aprofunda, a água começa a subir. O Mestre não despeja respostas no poço — Ele desobstrui o que impedia a nascente. E quando a água começa a fluir, não para mais.",
+    voz: "Eu atravessei a fronteira apenas para encontrar-me contigo neste poço. Sabia da tua história antes que a contasses. E te ofereço não apenas respostas — te ofereço água que saciará o que nem sabias ter sede.",
+    resistencia: "Ao evitares o poço por medo do que podes encontrar lá dentro, permaneces com sede. Preferes a superfície agitada ao silêncio que desce ao fundo.",
+    pratica: "Hoje, descende ao teu próprio poço. Senta em silêncio por alguns minutos e permite que o que está lá dentro comece a subir. Ora: 'Mestre, senta-te à beira do meu poço. Que o Teu silêncio desobstrua o que em mim foi selado.'",
+    keyword: "POÇO"
+  },
+  {
+    num: 47, archetype: "O Mestre", interaction: "Multiplicação", symbol: "Estrada",
+    verse: "E aconteceu que, indo eles caminhando e conversando, o próprio Jesus se aproximou e ia com eles.",
+    ref: "Lucas 24:15",
+    latente: "O Mestre não espera que chegues ao destino para se revelar. Ele se aproxima na estrada — no meio do caminho, no meio da conversa, no meio da dúvida. Há algo sendo multiplicado enquanto andas: compreensão, fé, sentido. Mas só percebes se prestas atenção à companhia invisível que se junta ao teu passo.",
+    visita: "Hoje, o Mestre caminha ao teu lado sem se anunciar. Pode ser na conversa que não esperavas ter, no encontro casual que carrega mais do que parece. Ele multiplica entendimento enquanto caminhais juntos — sem precisar de altar ou templo. A revelação que buscas pode estar acontecendo agora, na estrada do dia comum.",
+    caminho: "Ao chegares ao destino, olharás para trás e reconhecerás: o coração já ardia — só ainda não sabias por quê. O Mestre multiplica sentido na estrada: cada passo com Ele é mais do que um passo. E o que parecia apenas jornada se revela como formação.",
+    voz: "Eu me junto ao teu caminho sem fazer barulho. Às vezes caminhamos longos trechos antes que me reconheças. Mas o coração sabe antes da mente. Pergunta-te: o que aquece por dentro enquanto andas? Sou Eu.",
+    resistencia: "Ao focares apenas no destino, perdes o Mestre que caminha ao lado. Ansias pela chegada e ignoras a multiplicação que acontece no meio.",
+    pratica: "Hoje, enquanto fazes teu trajeto habitual, vai com atenção. Presta atenção ao que surge no caminho — conversas, pensamentos, sensações. Ora: 'Mestre, caminha comigo na estrada de hoje. Que meus olhos se abram para reconhecê-Lo onde menos espero.'",
+    keyword: "ESTRADA"
+  },
+  {
+    num: 48, archetype: "O Mestre", interaction: "Perda", symbol: "Pão",
+    verse: "Eu sou o pão da vida; quem vem a mim nunca terá fome.",
+    ref: "João 6:35",
+    latente: "Há uma fome que não se resolve com pão comum. Perdeste algo que te sustentava: uma certeza, uma relação, uma fonte de sentido. E agora sentes o vazio com clareza — porque o que preenchia já não está. O Mestre não minimiza essa perda. Ele a reconhece — e se apresenta como o que pode saciar o que ficou vazio.",
+    visita: "Hoje, Ele te convida a um tipo de alimentação diferente. Não a negação da perda, mas a oferta de um pão que não desaparece. A fome que a perda criou é real — e é exatamente esse vazio que abre espaço para o pão verdadeiro. O que perdeste deixou um lugar em ti. E esse lugar, se não for preenchido com o que é eterno, será preenchido com o que apodrece.",
+    caminho: "Ao deixares que o Mestre seja teu pão, a perda ganha outra textura. Não some, mas passa a ser digerida. O que foi perdido não volta — mas o que fica pode alimentar de uma forma que o anterior nunca alcançou.",
+    voz: "Perder algo que te sustentava é doloroso. Mas Eu observei — porque queria ver o que farias com o vazio. A fome que sentes agora é porta para Mim. Venha comer. Não do que pereste — do que sou.",
+    resistencia: "Ao tentares preencher o vazio com substitutos, adiastes o encontro com o pão real. Cada substituto tem prazo de validade — e quando caduca, a fome retorna maior.",
+    pratica: "Hoje, senta diante da tua fome sem tentar preenchê-la imediatamente. Reconhece o vazio com honestidade. Ora: 'Mestre, sê o pão de que preciso. Não deixa que eu preencha com o que apodrece o lugar que é Teu.'",
+    keyword: "PÃO"
+  },
+  {
+    num: 49, archetype: "O Mestre", interaction: "Ressurreição", symbol: "Chagas",
+    verse: "Põe aqui o teu dedo, e vê as minhas mãos; e aproxima a tua mão e põe-na no meu lado; e não sejas incrédulo, mas crente.",
+    ref: "João 20:27",
+    latente: "Há em ti uma fé que ainda precisa tocar para crer. E o Mestre ressurreto não se ofende com isso — Ele se oferece. As chagas não foram apagadas na ressurreição: foram glorificadas. Isso significa que o sofrimento real, vivido com fidelidade, não desaparece na glória — ele é transformado nela.",
+    visita: "Hoje, o Mestre te convida a tocar o que dói. Não para reviver o trauma, mas para reconhecer que a ferida foi atravessada — e que há vida do outro lado. A ressurreição que Ele oferece não apaga as marcas; ela as ressignifica. Tuas chagas, tocadas pela fé, podem se tornar pontos de contato com o sagrado.",
+    caminho: "Quem passa pelo processo de tocar as chagas nunca mais tem uma fé rasa. Ela fica marcada pela profundidade do que foi vivido. O Mestre ressurreto com chagas visíveis é o símbolo mais poderoso de que a fé não precisa de anestesia.",
+    voz: "Não escondo minhas chagas porque Me envergonham. Mostro-as porque são a prova de que atravessei o que tu temes atravessar. Toca. Não para confirmar tua dúvida — mas para transformá-la em fé viva que conhece o preço do amor.",
+    resistencia: "Ao evitares tocar as chagas — as tuas e as d'Ele — mantens uma fé de distância. Bonita, talvez, mas frágil.",
+    pratica: "Hoje, toca conscientemente uma chaga tua que ainda dói. Não para machucar — para reconhecer que ela faz parte da tua história ressurreto. Ora: 'Mestre, que eu não tema Tuas chagas nem as minhas. Que o toque da fé transforme minha dúvida em adoração.'",
+    keyword: "CHAGAS"
+  },
+  {
+    num: 50, archetype: "O Mestre", interaction: "Encontro", symbol: "Fome",
+    verse: "Bem-aventurados os que têm fome e sede de justiça, porque eles serão saciados.",
+    ref: "Mateus 5:6",
+    latente: "Há uma fome em ti que o mundo não reconhece como bênção. Aquela insatisfação profunda com o que é superficial, aquela sede de algo mais verdadeiro, mais justo, mais real. O Mestre não te pede que mates essa fome — Ele a abençoa. Porque fome de Deus é o sinal mais claro de que ainda estás vivo por dentro.",
+    visita: "Hoje, o Mestre te encontra exatamente nessa fome. Não quando estás saciado e satisfeito — mas quando o vazio te move. A fome que carregas é o que te fez buscar uma palavra. Ela é sagrada. E o encontro que provoca não decepciona.",
+    caminho: "Ao seres saciado pelo Mestre, a fome não desaparece — ela se transforma. Não vira saciedade preguiçosa, mas apetite refinado. Quem foi saciado por Cristo não para de buscar — busca diferente.",
+    voz: "Tua fome não é problema — é convite. Eu não vim para quem está satisfeito com o que o mundo oferece. Vim para quem sabe que há mais. Para quem a superfície não bastou. Sou Eu. Vem.",
+    resistencia: "Ao tentares matar a fome espiritual com o que o mundo oferece, adias o encontro. E cada substituto bem-sucedido apenas adia — nunca resolve.",
+    pratica: "Hoje, honra tua fome em vez de envergonhar-te dela. Ela é sinal de que estás vivo e buscando. Ora: 'Mestre, sacia minha fome com o que é verdadeiro. Que eu não a mate com o que é barato.'",
+    keyword: "FOME"
+  },
+  {
+    num: 51, archetype: "O Mestre", interaction: "Retiro", symbol: "Montanha",
+    verse: "Retirou-se, novamente, sozinho para o monte, a fim de orar.",
+    ref: "João 6:15",
+    latente: "Há um chamado silencioso atravessando teus dias. Talvez não o ouças por causa do barulho, das urgências, dos olhares que esperam respostas tuas. Mas o Mestre, mesmo entre milagres, se retirava. Havia algo que Ele não fazia diante dos homens — fazia diante do Pai.",
+    visita: "Chegou o tempo do monte. Do espaço interno onde não há plateia, apenas Presença. Retira-te, não para fugir, mas para reencontrar a Fonte. O silêncio que te assusta pode ser solo de revelações. O afastamento que parece perda será reinício.",
+    caminho: "Tens estado disponível demais ao mundo e inacessível ao Espírito. Sem recolhimento, tua alma se dispersa. Mas se te recolhes, nem que por um instante, tua oração muda o que parecia imóvel.",
+    voz: "Quem vive só para ser visto, perde-se de si. Vem. Sobe comigo. Nem tudo que Eu faço é para ser aplaudido. Algumas vitórias nascem no escuro da madrugada, onde só o Pai vê.",
+    resistencia: "O ativismo sem recolhimento gera exaustão. A espiritualidade que não se nutre da fonte torna-se performance.",
+    pratica: "Escolhe um momento hoje para estar completamente só. Desliga os estímulos. Ora, não com muitas palavras, mas com presença inteira. Pergunta: 'Onde tenho me dispersado? Como posso subir, ainda hoje, à minha montanha?'",
+    keyword: "MONTANHA"
+  },
+  {
+    num: 52, archetype: "O Mestre", interaction: "Julgamento", symbol: "Luz",
+    verse: "Eu sou a luz do mundo; quem me segue não andará em trevas, mas terá a luz da vida.",
+    ref: "João 8:12",
+    latente: "O Mestre não julga com sentenças frias — Ele julga iluminando. Onde há luz, o que estava oculto aparece. Não como acusação, mas como revelação. Há em ti zonas que evitas iluminar — não porque sejam necessariamente más, mas porque a clareza exige resposta.",
+    visita: "Hoje, a presença do Mestre é luz que entra pelas frestas do que tens mantido fechado. Não te escondas da clareza — ela não veio para te destruir. O que a Luz revela pode ser doloroso de ver, mas é sempre mais livre do que a escuridão que escondia.",
+    caminho: "Ao andares na Luz, deixas de ter medo do que pode ser descoberto. Porque o que vive na luz não precisa se esconder. O Mestre que é Luz não te ilumina para expor — ilumina para libertar.",
+    voz: "Não vim para te condenar com luz — vim para libertar com ela. O que ilumino não condeno: mostro-te para que possas escolher com clareza. Caminha na Luz não porque te obrigo, mas porque ali não há mais nada que te prende.",
+    resistencia: "Ao preferires as sombras por conforto, pagas com confusão. O que vive no escuro cresce torto.",
+    pratica: "Hoje, ilumina um canto que tens mantido às escuras. Pode ser uma atitude, um padrão, uma relação. Não o condenes — apenas o ilumines com honestidade. Ora: 'Mestre, que Tua Luz entre onde tenho mantido escuridão.'",
+    keyword: "LUZ"
+  },
+  {
+    num: 53, archetype: "O Rei", interaction: "Cura", symbol: "Fogo",
+    verse: "Ele vos batizará com o Espírito Santo e com fogo.",
+    ref: "Mateus 3:11",
+    latente: "Há algo em ti que precisa de mais do que conserto — precisa de fogo. Não a destruição do fogo descontrolado, mas a purificação do fogo que refina. O Rei não vem apenas curar feridas superficiais. Ele vem queimar o que está podre por dentro, o que já não serve, o que ocupa espaço do que poderia viver.",
+    visita: "Hoje, a presença do Rei traz calor onde havia frieza espiritual. Algo em ti que estava anestesiado começa a despertar. Pode ser desconforto — mas desconforto de vida, não de morte. O fogo do Rei não consome o que é verdadeiro; consome apenas o que impedia o verdadeiro de aparecer.",
+    caminho: "Após o fogo, há clareza. O que sobra é o essencial — sem ornamentos, sem disfarces, sem cascas. A cura que o Rei opera pelo fogo é permanente: o que foi queimado não volta, e o que sobrou não precisa mais de proteção artificial.",
+    voz: "Não vim com brasas para destruir — vim com fogo para completar o que ainda está pela metade em ti. O que o fogo toca e permanece, é eterno. O que se consome, era temporário. Não temas a chama — ela sabe o que queimar.",
+    resistencia: "Ao fugires do fogo, proteges o que deveria ser consumido. E o que deveria arder acumula, endurece, ocupa o lugar do que poderia florescer.",
+    pratica: "Hoje, identifica o que em ti está pedindo para ser purificado — não destruído, mas transformado. Entrega conscientemente ao fogo do Rei. Ora: 'Rei poderoso, que Teu fogo consuma o que me impede de ser inteiro.'",
+    keyword: "FOGO"
+  },
+  {
+    num: 54, archetype: "O Rei", interaction: "Confronto", symbol: "Casa Dividida",
+    verse: "Todo reino dividido contra si mesmo ficará deserto, e toda cidade ou casa dividida contra si mesma não subsistirá.",
+    ref: "Mateus 12:25",
+    latente: "Há uma divisão interna em ti que drena tua força. Não é fraqueza de caráter — é guerra de lealdades. Uma parte de ti quer uma coisa; outra parte quer o oposto. E a casa dividida não cai de uma vez — ela se esgota lentamente, gasta por dentro.",
+    visita: "Hoje, o confronto é consigo mesmo. Com as contradições que tens tolerado, com os acordos que fizeste com valores opostos. O Rei não permite que Seu reino seja dividido — e tampouco permite que o teu interior o seja. O desconforto que sentes é o diagnóstico correto: há uma casa dividida que precisa ser unificada.",
+    caminho: "Quando a casa se unifica, a energia que era gasta no conflito interno fica disponível para o que importa. A clareza que vem após o confronto é libertadora. O Rei não exige perfeição — exige integridade: que o interior e o exterior estejam alinhados.",
+    voz: "Uma casa dividida não subsiste — e Eu vejo tua divisão com clareza. Não te condeno por ela: te chamo à unidade. Não podes servir a dois senhores e estar inteiro. Escolhe o que és. E sê isso — completamente.",
+    resistencia: "Ao continuares dividido, desperdiças em conflito interno o que poderia ser força real. Cada compromisso com dois lados opostos te enfraquece mais.",
+    pratica: "Hoje, nomeia a divisão que drena tua energia. Não dramatizes — apenas vê com clareza onde te contradizes. Ora: 'Rei da unidade, reúne o que em mim está dividido. Que minha casa interior seja construída sobre uma só fundação.'",
+    keyword: "CASA DIVIDIDA"
+  },
+  {
+    num: 55, archetype: "O Rei", interaction: "Multiplicação", symbol: "Moeda",
+    verse: "Ou qual mulher, tendo dez dracmas, se perder uma dracma, não acende a candeia e varre a casa e procura com diligência até encontrá-la?",
+    ref: "Lucas 15:8",
+    latente: "Há um valor em ti que foi perdido ou esquecido — não destruído, mas deslocado. Uma moeda não deixa de valer porque foi perdida. Seu valor permanece; apenas sua localização mudou. O Rei não te descarta quando te perdes — Ele acende a luz e varre a casa.",
+    visita: "Hoje, o Rei multiplica ao recuperar o que foi perdido. Há em ti algo de valor que foi esquecido numa fresta: um dom não exercido, uma identidade não assumida, uma missão não abraçada. O Rei acende a luz para que possas reencontrar o que sempre valeu.",
+    caminho: "Quando a moeda é encontrada, há festa. A multiplicação aqui não é numérica — é qualitativa. Uma coisa de valor reencontrada vale mais do que dez nunca perdidas. O que o Rei recupera em ti, Ele não apenas devolve — Ele celebra.",
+    voz: "Acendi a luz por tua causa. Varri cada canto onde podias estar esquecido. E quando te encontrei, não fiz silêncio — chamei os amigos. Porque o que tem valor real merece ser celebrado quando é recuperado. Tu tens valor. Sempre tiveste.",
+    resistencia: "Ao acreditares que o que se perdeu não vale a busca, resignas-te à incompletude. Dizes que já não importa, que passou o tempo, que é tarde.",
+    pratica: "Hoje, pensa no que em ti foi esquecido mas ainda tem valor. Um dom, um sonho, uma parte de ti que foi abandonada sem cerimônia. Ora: 'Rei que busca o que tem valor, acende a luz dentro de mim.'",
+    keyword: "MOEDA"
+  },
+  {
+    num: 56, archetype: "O Rei", interaction: "Perda", symbol: "Filho",
+    verse: "E, levantando-se, foi para seu pai. E, quando ainda estava longe, seu pai o viu e, movido de íntima compaixão, correu, lançou-se ao seu pescoço e o beijou.",
+    ref: "Lucas 15:20",
+    latente: "Há uma perda que carregas — talvez de alguém, talvez de uma parte de ti mesmo. O filho que partiu não levou apenas suas posses — levou uma parte do coração do pai. E o Rei conhece esse tipo de perda: a que não mata de vez, mas sangra devagar. Mas observa: o pai não fechou a porta. Ficou de pé, olhando para o horizonte.",
+    visita: "Hoje, o Rei corre em tua direção. Não espera que chegues arrumado, com discurso pronto, com a penitência cumprida. Ele corre antes. A perda que carregas — seja de relacionamento, de identidade, de fé — é vista por Ele. E a resposta não é cobrança: é abraço que não espera explicação.",
+    caminho: "A perda redimida pelo Rei não é apagada — é transformada em história de regresso. O filho que voltou nunca mais foi o mesmo — mas foi mais filho do que antes. E o abraço do pai que esperou é mais real do que qualquer discurso sobre merecimento.",
+    voz: "Fiquei de pé te esperando. Não porque fosse obrigado — porque não consigo deixar de olhar para o horizonte onde desapareceste. E quando te vi, não pude conter: corri. Não Me importa o que fizeste — importa que voltaste.",
+    resistencia: "Ao te achares indigno do abraço, permaneces à distância quando o pai já correu. O orgulho que te faz querer merecer o que já foi dado é o que prolonga a separação.",
+    pratica: "Hoje, dá um passo em direção ao Pai — mesmo que seja pequeno, mesmo que estejas sujo do caminho. Ele já está correndo. Ora: 'Rei que corre ao meu encontro, recebe-me como sou.'",
+    keyword: "FILHO"
+  },
+  {
+    num: 57, archetype: "O Rei", interaction: "Ressurreição", symbol: "Menina",
+    verse: "E, tomando-a pela mão, disse-lhe: Talitá cumi! que quer dizer: Menina, a ti te digo, levanta-te!",
+    ref: "Marcos 5:41",
+    latente: "Há algo em ti que foi declarado morto cedo demais. Talvez por outros, talvez por ti mesmo. Uma esperança que os tocadores de flauta já choraram, uma missão que o mundo já enterrou. O Rei não aceita os diagnósticos do desespero alheio. Ele entra no quarto, pega pela mão e chama pelo nome.",
+    visita: "Hoje, o Rei entra no quarto do que foi declarado morto em ti. Ele não consulta os que choravam do lado de fora. Não pede permissão ao ceticismo. Ele apenas se aproxima — e fala com autoridade ao que parecia não poder mais ouvir.",
+    caminho: "Quando o que foi declarado morto se levanta, há espanto. Os mesmos que choravam ficam sem saber o que fazer com a vida que retornou. Mas o Rei não ressuscita para impressionar — ressuscita porque ama e porque pode.",
+    voz: "Eu ouvi os que choravam. Ouvi os que diziam que era tarde. Mas entrei assim mesmo — porque para Mim não existe tarde demais. Peguei na tua mão. E agora te digo: levanta-te.",
+    resistencia: "Ao concordares com os que decretam morte sobre o que ainda pode viver, tornas-te cúmplice do fim prematuro.",
+    pratica: "Hoje, nomeia o que foi declarado morto em ti — e que o Rei ainda não declarou encerrado. Apresenta-o ao Rei. Ora: 'Rei que levanta o que foi declarado morto, entra no quarto do meu desespero.'",
+    keyword: "MENINA"
+  },
+  {
+    num: 58, archetype: "O Rei", interaction: "Encontro", symbol: "Areia",
+    verse: "Qualquer, pois, que ouve estas minhas palavras e as pratica, assemelhá-lo-ei a um homem prudente que edificou a sua casa sobre a rocha.",
+    ref: "Mateus 7:24",
+    latente: "Há uma construção em andamento na tua vida — e o Rei pergunta sobre os alicerces. Não sobre a aparência da casa, não sobre a decoração. Sobre o que está embaixo. Muita coisa bonita foi erguida sobre areia: parece sólida enquanto não chove.",
+    visita: "Hoje, o encontro com o Rei não é de aprovação — é de inspeção amorosa. Ele não derruba o que construíste para te humilhar. Ele aponta o que precisa ser refeito antes que a chuva chegue. O encontro com Sua Palavra é sempre oportunidade de reposicionar os alicerces.",
+    caminho: "Ao refazeres o fundamento sobre a Rocha, o que construíste em areia não é perdido — é transladado. E a casa que fica de pé quando tudo ao redor cai não é a mais vistosa — é a mais sólida.",
+    voz: "Eu não te peço que deixes de construir — peço que construas sobre o que dura. A areia é fácil de escavar, rápida de usar, agradável de ver. Mas a primeira chuva revela o que ela não sustenta. Constrói comigo. Sobre a Rocha.",
+    resistencia: "Ao priorizares a velocidade sobre a solidez, edificas bem mas mal. O que sobe rápido sobre areia cai na primeira tempestade.",
+    pratica: "Hoje, inspeciona uma área da tua vida onde o alicerce pode ser areia. Não dramatizes — apenas sê honesto sobre o que está embaixo. Ora: 'Rei que conhece os fundamentos, mostra-me onde construí sobre areia.'",
+    keyword: "AREIA"
+  },
+  {
+    num: 59, archetype: "O Rei", interaction: "Confronto", symbol: "Legião",
+    verse: "Perguntou-lhe Jesus: Qual é o teu nome? E ele respondeu: Legião é o meu nome, porque somos muitos.",
+    ref: "Marcos 5:9",
+    latente: "Há muitas vozes dentro de ti — e nem todas são tuas. Algumas foram instaladas por experiências dolorosas, por palavras que entraram fundo demais, por medos que se tornaram crenças. Uma legião não precisa ser demônio literal para oprimir: pode ser o conjunto de identidades falsas que ocuparam o lugar do que és de verdade.",
+    visita: "Hoje, o confronto do Rei é com o que habita em ti sem teu consentimento genuíno. As vozes que te dizem quem és com autoridade que não lhes pertence. O medo que virou identidade. A vergonha que virou verdade. O Rei não negocia com a legião — Ele ordena.",
+    caminho: "Depois do confronto, há silêncio. E no silêncio, o que é genuinamente teu começa a se reconhecer. O homem que foi liberto estava sentado, vestido e em perfeito juízo. A libertação que o Rei opera é também recuperação da identidade.",
+    voz: "Eu não recuo diante do que é muitos. Sei o nome de cada voz que ocupa teu interior sem direito. E ao Meu confronto, elas reconhecem o que são — e sabem que não podem ficar. Depois que partirem, quero te encontrar sentado, vestido, em perfeito juízo.",
+    resistencia: "Ao identificares-te com a legião, perdes de vista quem és antes dela. Quando o caos interior vira identidade, o confronto do Rei parece ameaça.",
+    pratica: "Hoje, nomeia uma voz interna que não soa como tua verdade — mas como invasão. Apresenta-a ao Rei. Ora: 'Rei com autoridade sobre legião, confronta o que habita em mim sem meu consentimento.'",
+    keyword: "LEGIÃO"
+  },
+  {
+    num: 60, archetype: "O Rei", interaction: "Ressurreição", symbol: "Poço",
+    verse: "Aquele que beber da água que Eu lhe der nunca mais terá sede; a água que Eu lhe der se tornará nele uma fonte de água que jorra para a vida eterna.",
+    ref: "João 4:14",
+    latente: "Há um poço em ti que parecia seco. Não por falta de profundidade — mas por falta de quem chegasse até lá. A ressurreição que o Rei opera começa às vezes nas partes mais remotas e esquecidas da alma. Ali onde ninguém foi buscar, onde nem tu mesmo descias mais.",
+    visita: "Hoje, o Rei desce ao poço que tu declaraste seco. Ele não acredita nos teus diagnósticos de morte interior. Porque conhece a profundidade onde a nascente ainda pulsa. A ressurreição que opera nesse encontro não é espetáculo — é reativação silenciosa de algo que nunca morreu de verdade.",
+    caminho: "Quando a água volta a correr no poço, algo muda na paisagem inteira. A ressurreição de uma fonte interior tem alcance que vai além de ti. O Rei não ressuscita teu poço apenas para te saciar — mas para que te tornes fonte para outros.",
+    voz: "Eu sei que declaraste esse poço seco. Mas Eu desço onde outros não descem. E lá no fundo, encontrei o que ainda pulsa. Bebe. Não da memória do que era — da água nova que faço jorrar.",
+    resistencia: "Ao aceitares como definitivo o que declaraste seco, fechas a possibilidade de ressurreição. O Rei ressuscita o que tu desististe — mas precisa de tua abertura para descer.",
+    pratica: "Hoje, desce ao teu próprio poço em oração. Sem pressa, sem expectativa de resposta imediata. Apenas desce. Ora: 'Rei que ressuscita fontes, desce ao meu poço. Que a água que julgava seca volte a correr.'",
+    keyword: "POÇO"
+  },
+  {
+    num: 61, archetype: "O Rei", interaction: "Encontro", symbol: "Grilhão",
+    verse: "E viram o homem de quem haviam saído os demônios, assentado aos pés de Jesus, vestido, em perfeito juízo.",
+    ref: "Lucas 8:35",
+    latente: "Tens carregado grilhões invisíveis. Alguns foram colocados por outros — palavras duras, abusos, rejeições. Outros, por ti mesmo — culpa, orgulho, padrões que repetes mesmo sabendo que te ferem. Agora há um encontro marcado: o Rei se aproxima, e Ele vê o peso que te prende por dentro.",
+    visita: "Hoje, Ele entra na tua zona de exclusão — aquela parte da tua vida que até tu evitas visitar. E Ele não entra com condenação, mas com autoridade. Os grilhões não resistem à presença d'Ele. O encontro não será apenas libertação — será também convite à lucidez.",
+    caminho: "Depois do encontro com o Rei, ficarás diferente: não mais agitado, nem fora de ti. Estarás sentado, vestido e em perfeito juízo. Mas tua paz incomodará quem te conhecia preso. Não importa — tu reconhecerás a ti mesmo, finalmente livre.",
+    voz: "Te vi preso e vim. Não precisaste Me chamar — tua alma gritou por dentro. Hoje, quebro os grilhões. Mas quero mais que tua liberdade: quero tua presença consciente aos Meus pés.",
+    resistencia: "Se te acostumas às correntes, transformas cativeiro em identidade. Dizes que és assim, que é teu jeito. Mas o que é hábito pode ser prisão.",
+    pratica: "Hoje, escreve o nome de algo que sentes que te amarra — um comportamento, uma emoção, uma lembrança. Depois ora: 'Rei que quebra grilhões, entra na parte de mim que evito visitar. Que o encontro Contigo me devolva a mim mesmo.'",
+    keyword: "GRILHÃO"
+  },
+  {
+    num: 62, archetype: "O Rei", interaction: "Confronto", symbol: "Espírito Mudo",
+    verse: "Trouxeram-lhe então um homem possuído por um espírito mudo. Jesus o curou, de modo que o homem passou a falar.",
+    ref: "Mateus 9:32–33",
+    latente: "Há algo em ti que se calou há tempo. Uma voz interior que já falou com fé, com alegria, com clareza — mas foi se apagando. Pode ter sido o medo, o trauma, a vergonha ou a repetição de tentativas frustradas. O silêncio se instalou não como paz, mas como prisão.",
+    visita: "Hoje, o Rei se aproxima não para te forçar a falar — mas para remover o que te cala. O espírito mudo não é só ausência de som — é bloqueio da alma. Ele impede a oração sincera, a confissão curadora, o clamor legítimo. Mas há poder no Rei para confrontar o que te impediu de se expressar.",
+    caminho: "Quando o Rei agir, tua voz voltará. Talvez tímida, talvez entrecortada, mas verdadeira. E com ela, virá também a coragem de ser visto como és. O Rei não devolve apenas o som — devolve o direito de existir em plenitude.",
+    voz: "Escutei teu silêncio. Ele gritava. Hoje te liberto não para que fales por força, mas para que possas dizer o que ficou preso por tempo demais. Tua voz Me pertence — e quero ouvi-la outra vez.",
+    resistencia: "Finges que estás em paz, mas é bloqueio. Chamas de timidez espiritual o que é medo de ser visto.",
+    pratica: "Hoje, escreve uma frase que nunca disseste a Deus — por vergonha, medo ou dúvida. Depois, lê em voz alta. Ora: 'Rei com autoridade sobre o que me cala, liberta minha voz.'",
+    keyword: "ESPÍRITO MUDO"
+  },
+  {
+    num: 63, archetype: "O Rei", interaction: "Cura", symbol: "Veste",
+    verse: "Logo a mulher, vendo que não podia passar despercebida, veio tremendo e prostrou-se diante dele... Jesus lhe disse: Filha, a tua fé te salvou; vai em paz.",
+    ref: "Lucas 8:47–48",
+    latente: "Tens tentado te aproximar do Rei sem ser notado — como quem toca discretamente a orla de uma veste e foge. Talvez tua fé ainda esteja misturada com medo, ou teu desejo de cura venha acompanhado da vergonha que trazes no corpo, na história ou na alma.",
+    visita: "Hoje, Ele percebe o teu gesto oculto. O toque que talvez tenhas dado sem saber se era permitido. Mas Ele para tudo — não para te repreender, mas para te reconhecer. A cura já começou, mas agora Ele quer algo mais: te devolver a palavra, o rosto, o nome e a veste nova.",
+    caminho: "O que parecia só necessidade será revelado como fé. A tua vergonha se tornou lugar de encontro com a Voz que te chama de filha, de filho. E com esse nome novo, virá uma nova veste: não mais a da dor, mas a da paz que permanece.",
+    voz: "Tua fé Me tocou antes que teu corpo Me alcançasse. Mas não quero apenas curar tua ferida — quero chamar teu nome. Não fujas curado — fica vestido de paz.",
+    resistencia: "Se te contentas com uma bênção sem encontro, manténs o corpo são mas o coração exilado. O Rei não quer apenas que te sintas melhor — Ele quer que saibas que pertences.",
+    pratica: "Hoje, veste algo com intenção — uma roupa simples, mas com consciência. Enquanto a veste, diz: 'Rei que me reconhece, cobre minha alma com Teu olhar. Que minha cura seja também meu reencontro com quem sou em Ti.'",
+    keyword: "VESTE"
+  },
+  {
+    num: 64, archetype: "O Rei", interaction: "Silêncio", symbol: "Sepulcro",
+    verse: "E, chegando à pedra do sepulcro, removeram-na.",
+    ref: "João 11:39",
+    latente: "Há algo em ti que foi enterrado antes do tempo. Um chamado que silenciou, um afeto que se retraiu, uma esperança que perdeu força. Tu o deixaste lá, coberto com a pedra do costume, da desistência, ou da falsa aceitação. Mas a presença do Rei agora se dirige ao sepulcro — não para lamentar, mas para remover.",
+    visita: "Hoje, Ele não vem com palavras de consolo. Vem com silêncio e com ação. Ele manda tirar a pedra. Mas não a retira sozinho: convida-te a aceitar que ainda há algo ali dentro que pode viver — se for exposto.",
+    caminho: "Tirar a pedra exigirá coragem. Haverá cheiro de tempo, de dor acumulada, de passado que parece impróprio de tocar. Mas é ali, no túmulo da tua história, que o Rei já prepara o novo fôlego. Não te exige explicação — apenas permissão.",
+    voz: "Não fujas do que enterraste. Eu não vim para adornar sepulcros — vim para acordá-los. Remove a pedra. O que pensaste perdido, Eu chamo pelo nome.",
+    resistencia: "Proteges teu luto como se fosse parte da tua identidade. Mas há silêncio que não cura — há silêncio que sufoca.",
+    pratica: "Hoje, escreve o nome de algo que consideras encerrado demais para reviver. Depois ora: 'Rei que ressuscita o que foi enterrado, se ainda há vida aí, que Tua voz me convença a tirar a pedra.'",
+    keyword: "SEPULCRO"
+  },
+  {
+    num: 65, archetype: "O Rei", interaction: "Multiplicação", symbol: "Caminho",
+    verse: "Eu sou o caminho, a verdade e a vida. Ninguém vem ao Pai senão por mim.",
+    ref: "João 14:6",
+    latente: "Tens procurado direção. Entre escolhas, bifurcações, hesitações — queres saber por onde seguir. Mas talvez estejas tentando multiplicar possibilidades sem te perguntar quem caminha contigo. O Rei não é apenas quem te mostra o mapa — Ele é o próprio chão onde teus pés devem pisar.",
+    visita: "Hoje, Ele se apresenta como rota. Não como uma alternativa entre outras, mas como o próprio movimento que te conecta ao sentido eterno. E quando decides caminhar por Ele, algo começa a se multiplicar: clareza, coragem, coerência.",
+    caminho: "Cada passo neste caminho gera outro. Cada renúncia te aproxima mais do centro. O que antes parecia disperso começa a se organizar. A multiplicação do Reino não acontece nos atalhos, mas na fidelidade do passo a passo.",
+    voz: "Tu procuras destino, mas Eu sou o caminho. Deixa de perguntar onde tudo termina. Caminha comigo — e no percurso encontrarás vida em vez de previsão.",
+    resistencia: "Tentando dominar o trajeto, perdes a graça do movimento. Buscando controlar o tempo da chegada, te perdes na paisagem da jornada.",
+    pratica: "Hoje, caminha com atenção. Enquanto andas, repete em silêncio: 'Tu és o meu caminho, Senhor — e cada passo Te pertence.' Ao final, ora: 'Rei e Caminho, que minha vida se torne estrada onde outros reconheçam Tua presença.'",
+    keyword: "CAMINHO"
+  },
+  {
+    num: 66, archetype: "O Consolador", interaction: "Sopro", symbol: "Vida",
+    verse: "E soprou nas suas narinas o fôlego da vida, e o homem passou a ser alma vivente.",
+    ref: "Gênesis 2:7",
+    latente: "Há um cansaço em ti que vai além do físico — é o cansaço de quem esqueceu de respirar por dentro. Dias que se acumulam sem que o Espírito tenha sido convidado a entrar. O Consolador é o Sopro que deu vida ao que era pó — e esse mesmo Sopro ainda está disponível. Não como memória de uma criação distante, mas como presença atual, pronta a renovar.",
+    visita: "Hoje, o Consolador se aproxima com suavidade — não com vento forte, mas com sopro. Há algo em ti que está esperando ser reanimado: uma vocação que esfriou, uma fé que perdeu calor, uma alegria que secou sem que percebesses. O Sopro não precisa de muito espaço — apenas de uma fenda aberta.",
+    caminho: "Quando o Sopro entra, o que era pó volta a ter forma. Não será ruidoso. Será gradual — como o despertar depois de um sono longo. A vida que o Consolador renova não é a mesma de antes: é mais consciente, mais grata.",
+    voz: "Eu soprei vida onde havia pó — e posso soprar de novo onde há cansaço. Não precisas fazer nada grandioso. Apenas abre. Uma fenda basta para que Eu entre. E onde entro, animo o que estava morto.",
+    resistencia: "Ao encheres teus dias de ruído e atividade, não deixas espaço para o Sopro. O Consolador não entra à força — Ele aguarda abertura.",
+    pratica: "Hoje, para tudo por um momento. Respira fundo, conscientemente, três vezes. Em cada inalação, recebe. Em cada expiração, solta. Ora: 'Consolador, sopra sobre o que em mim secou. Que Teu fôlego me devolva a vida que esqueci de cultivar.'",
+    keyword: "SOPRO"
+  },
+  {
+    num: 67, archetype: "O Consolador", interaction: "Fogo", symbol: "Purificação",
+    verse: "Apareceram-lhes línguas repartidas, como de fogo, e pousaram sobre cada um deles. E todos foram cheios do Espírito Santo.",
+    ref: "Atos 2:3–4",
+    latente: "Há impurezas que não saem com esforço — saem com fogo. Não o fogo da destruição, mas o do Pentecostes: aquele que pousa, que não queima o que é essencial, mas que transforma o que estava inerte. O Consolador não purifica com crítica nem com condenação. Ele purifica com presença ardente.",
+    visita: "Hoje, o Consolador pousa sobre ti. O que se aquece em Sua presença começa a ser purificado: motivações misturadas, apegos que pesam, medos que se passam por prudência. O fogo do Consolador não consome a ti — consume o que não é teu.",
+    caminho: "Após a purificação, há uma leveza nova. Não porque os desafios desapareceram, mas porque o que carregavas a mais foi consumido. O que resta após o fogo do Consolador é mais autêntico, mais alinhado, mais livre.",
+    voz: "Não vim pousar em templos — vim pousar em pessoas. E onde pousei naquele dia, tudo mudou: o medo virou coragem, o silêncio virou proclamação. Permito que pouso sobre ti hoje. Não temas o calor — é purificação, não punição.",
+    resistencia: "Ao manteres distância do fogo por medo de perder o controle, preservas também as impurezas. O fardo que acumulas ao recusar o fogo se torna, com o tempo, maior do que qualquer desconforto da purificação.",
+    pratica: "Hoje, convida o fogo do Consolador a pousar sobre uma área específica que precisas ver purificada. Ora: 'Consolador de fogo, pousa sobre mim. Purifica o que misturei, o que acumulei, o que precisa ser consumido para que eu seja inteiro.'",
+    keyword: "FOGO"
+  },
+  {
+    num: 68, archetype: "O Consolador", interaction: "Voz", symbol: "Interior",
+    verse: "O Espírito mesmo testifica com o nosso espírito que somos filhos de Deus.",
+    ref: "Romanos 8:16",
+    latente: "Há uma voz que fala por dentro — não audível aos ouvidos físicos, mas inconfundível ao espírito. Às vezes a chamas de intuição. Às vezes, de consciência. Mas o Consolador é Aquele que testifica no interior — que fala antes da mente processar, que confirma antes que a lógica chegue.",
+    visita: "Hoje, o Consolador fala por dentro. Não sobre o mundo — sobre ti. Sobre quem és. Sobre de quem és. Essa voz não acusa, não pressiona, não cria ansiedade. Ela afirma: 'És filho. És amado. Estás no lugar certo.' E quando a ouves com clareza, tudo o mais se reposiciona.",
+    caminho: "Aprender a reconhecer a Voz Interior do Consolador é obra de uma vida inteira. Mas começa com um gesto simples: silêncio suficiente para ouvir. À medida que a reconheces, as outras vozes perdem autoridade.",
+    voz: "Eu não falo apenas nos cultos e nas pregações. Falo no silêncio do teu quarto, na hesitação antes de uma escolha errada, no aquecimento quando uma verdade chega. Aprende a Me reconhecer por dentro — porque é de lá que mais falo.",
+    resistencia: "Ao encheres teu interior de vozes externas, sufocas a mais importante. Redes, opiniões, ruídos constantes — tudo compete com a Voz que testifica por dentro.",
+    pratica: "Hoje, reserva cinco minutos de silêncio absoluto — sem tela, sem música, sem palavras. Apenas senta e escuta o que vem de dentro. Ora: 'Consolador, afina meu ouvido interior. Que eu reconheça Tua voz antes que qualquer outra me alcance.'",
+    keyword: "INTERIOR"
+  },
+  {
+    num: 69, archetype: "O Consolador", interaction: "Mistério", symbol: "Vento",
+    verse: "O vento sopra onde quer, e ouves a sua voz, mas não sabes de onde vem, nem para onde vai; assim é todo aquele que é nascido do Espírito.",
+    ref: "João 3:8",
+    latente: "Há coisas que acontecem em ti que a lógica não explica. Mudanças que surgem sem anúncio, claridades que chegam sem estudo, amores que nascem sem origem aparente. O Consolador age como o vento: não se anuncia, não pede permissão, não segue roteiros. E quem nasceu do Espírito aprende a conviver com esse mistério.",
+    visita: "Hoje, algo está se movendo em ti sem que possas nomear completamente. Pode ser uma inquietação santa, um chamado que ainda não tem forma, uma virada silenciosa. O Consolador não exige que entendas antes de te mover. Ele sopra — e convida à confiança no movimento que Ele mesmo iniciou.",
+    caminho: "Aprender a caminhar com o mistério é maturidade espiritual. Não a resignação de quem desistiu de entender, mas a confiança de quem sabe que o vento sabe para onde sopra. O Consolador não te deixará perdido no mistério — Ele te guiará através dele.",
+    voz: "Eu sopro onde quero. Não precisas me rastrear — precisas me seguir. O mistério não é minha ausência: é minha liberdade. E quando aprenderes a confiar no que não vês, descobrirás que sempre fui mais próximo do que imaginavas.",
+    resistencia: "Ao exigires que tudo seja explicável e previsível, fechas-te ao movimento do Espírito. O Consolador não cabe em sistemas fechados.",
+    pratica: "Hoje, pratica soltar uma necessidade de controle — apenas uma. Deixa que algo se mova sem que tu dirijas. Ora: 'Consolador como vento, sopra onde quiseres em mim. Que eu aprenda a confiar no mistério do Teu movimento.'",
+    keyword: "VENTO"
+  },
+  {
+    num: 70, archetype: "O Consolador", interaction: "Força", symbol: "Fraqueza",
+    verse: "E disse-me: A minha graça te basta, porque o meu poder se aperfeiçoa na fraqueza.",
+    ref: "2 Coríntios 12:9",
+    latente: "Há em ti um lugar de fraqueza que tens escondido com cuidado. Uma limitação que te envergonha, uma incapacidade que parece incompatível com o que deverias ser. O Consolador não ignora essa fraqueza — Ele a escolhe como morada. Porque é exatamente ali, onde a força humana termina, que a força do Espírito começa.",
+    visita: "Hoje, o Consolador visita teu lugar mais frágil. Não para expor, não para cobrar. Para habitar. A força que Ele oferece não substitui tua fraqueza — ela a atravessa. E quem aprende a receber força no lugar fraco descobre uma capacidade que nenhum esforço próprio poderia gerar.",
+    caminho: "Quando a fraqueza é entregue ao Consolador, ela deixa de ser vergonha. Torna-se testemunho. O que tu não consegues, Ele realiza — e isso não te diminui: te revela. A dependência do Consolador não é derrota — é o caminho mais poderoso que existe.",
+    voz: "Eu escolho tua fraqueza — não apesar dela, mas por causa dela. Porque ali não há confusão sobre de quem vem a força. Quando és fraco e ainda assim avanças, é Meu poder que se mostra. Não escondas tua fraqueza: entrega-a.",
+    resistencia: "Ao fingires força onde és fraco, privas o Consolador de Seu espaço favorito. A performance da força espiritual é uma das formas mais sutis de recusar a graça.",
+    pratica: "Hoje, nomeia uma fraqueza com honestidade — sem dramatizar, sem minimizar. Apenas apresenta ao Consolador. Ora: 'Consolador, aqui está o que não consigo sozinho. Que Teu poder se aperfeiçoe exatamente nesta fraqueza.'",
+    keyword: "FRAQUEZA"
+  },
+  {
+    num: 71, archetype: "O Consolador", interaction: "Direção", symbol: "Passos",
+    verse: "Os passos do homem são dirigidos pelo Senhor; como pode alguém entender o seu próprio caminho?",
+    ref: "Provérbios 20:24",
+    latente: "Tens tentado planejar cada detalhe do teu caminho — e te frustrando quando o Espírito redireciona. Mas o Consolador não é um GPS que confirma tua rota: Ele é o Guia que às vezes muda o trajeto. E cada redirecionamento que parece contratempo é, na verdade, direção mais precisa.",
+    visita: "Hoje, o Consolador dirige teu próximo passo. Pode não ser o que esperavas. Pode parecer lateral, ou até para trás. Mas há uma direção no que parece ser desvio. O Espírito que conhece o fim desde o princípio não desperdiça nenhum passo.",
+    caminho: "À medida que confias nos passos dirigidos pelo Consolador, algo muda na tua relação com o tempo. Deixas de te apressar para chegar — e começas a colher o que cada passo carrega. Os passos guiados constroem o caminhante enquanto constroem o caminho.",
+    voz: "Cada passo teu foi visto antes de ser dado. E os que pareciam errados — Eu redirecionei. Não te peço que vejas o caminho inteiro: peço que confies no passo que estou mostrando agora. Um passo fiel vale mais do que mil planejados sem Mim.",
+    resistencia: "Ao insistires em controlar cada passo, gastas energia que deveria ser usada em caminhar. O planejamento obsessivo revela desconfiança no Consolador.",
+    pratica: "Hoje, dá um passo que o Consolador tem mostrado — mesmo que ainda não vejas o seguinte. Apenas um. Fiel. Agora. Ora: 'Consolador, dirige meus passos. Que eu confie em cada um que mostras, mesmo quando não vejo para onde levam.'",
+    keyword: "PASSOS"
+  },
+  {
+    num: 72, archetype: "O Consolador", interaction: "Revelação", symbol: "Sonho",
+    verse: "E nos últimos dias, diz Deus, derramarei do meu Espírito sobre toda carne; e os vossos filhos e as vossas filhas profetizarão, os vossos jovens terão visões e os vossos velhos sonharão sonhos.",
+    ref: "Atos 2:17",
+    latente: "Há revelações que chegam quando o controle está suspenso. No sonho, a mente analítica descansa — e o Consolador fala por imagens, sensações, pressenças. Não todo sonho é profecia; mas todo sonho pode ser porta de escuta. E há algo que o Espírito tem tentado mostrar.",
+    visita: "Hoje, o Consolador traz revelação. Pode ser algo que clareia de repente, uma compreensão que chega sem esforço, uma imagem que persiste. Não descartues o que parece pequeno ou estranho. O Espírito revela em linguagem simbólica, em fragmentos que se completam com o tempo.",
+    caminho: "Aprender a receber revelação é aprender a habitar o presente com atenção aberta. O Consolador não revela tudo de uma vez — revela o que cabe no coração que está pronto. A revelação não é propriedade de poucos — é herança de todos os que abrem.",
+    voz: "Eu me comunico por mais vias do que imaginas. A visão que tiveste, o sonho que persistiu, a imagem que voltou — não foram acaso. Aprende a sentar com o que te mostro antes de descartar. Nem toda revelação vem em forma de sermão.",
+    resistencia: "Ao descartares o que não cabe na tua teologia do momento, fechas portas que o Consolador abriu. E ao não registrares o que Ele mostra, perdes fios que poderiam tecer compreensões maiores.",
+    pratica: "Hoje, anota um sonho, uma imagem ou uma intuição recente que ainda não processaste. Não tentes explicar tudo — apenas registra. Ora: 'Consolador, abre meu coração para receber o que revelas. Que eu não descarte o que vem em linguagem que ainda não domino.'",
+    keyword: "SONHO"
+  },
+  {
+    num: 73, archetype: "O Consolador", interaction: "Cura", symbol: "Raiz",
+    verse: "E será como árvore plantada junto a correntes de águas, que dá o seu fruto na estação própria.",
+    ref: "Salmos 1:3",
+    latente: "Há feridas em ti que têm raiz — não apenas sintoma. Tratas a folha que amarelou, mas a raiz continua comprometida. O Consolador não trabalha só na superfície — Ele desce. A cura que o Espírito opera vai à origem: ao lugar onde a dor começou, onde o padrão foi instalado, onde a mentira entrou como verdade.",
+    visita: "Hoje, o Consolador trabalha no nível da raiz. Pode ser algo que ressurge da infância, um padrão que se repete há anos, uma crença que nunca foi examinada. A cura profunda raramente é rápida — mas é completa. O Espírito não tem pressa com o que é importante.",
+    caminho: "Quando a raiz é curada, a fruta muda. Comportamentos que não mudavam apesar de todo esforço começam a se transformar — porque a fonte mudou. A árvore plantada junto às águas vivas não precisa lutar para dar fruto: a raiz curada e nutrida faz o resto.",
+    voz: "Eu não vim para aparar galhos — vim para sanar raízes. O que se repete na tua vida, repete porque há algo na origem que ainda não foi tocado. Deixa que Eu desça. A cura que vem da raiz não precisa de manutenção constante — ela transforma.",
+    resistencia: "Ao preferires curas rápidas e superficiais, adias o que precisas de verdade. Cada penso que cola no sintoma sem tratar a raiz dura até o próximo problema.",
+    pratica: "Hoje, pensa num padrão que se repete na tua vida apesar de teus esforços. Em vez de atacar o comportamento, pergunta: qual é a raiz? Ora: 'Consolador, desce à raiz do que me paralisa. Cura onde a dor começou.'",
+    keyword: "RAIZ"
+  },
+  {
+    num: 74, archetype: "O Consolador", interaction: "Santidade", symbol: "Vaso",
+    verse: "Mas temos este tesouro em vasos de barro, para que a excelência do poder seja de Deus e não de nós.",
+    ref: "2 Coríntios 4:7",
+    latente: "Há em ti uma sensação de inadequação — de não ser suficientemente santo, suficientemente forte, suficientemente puro. Mas o Consolador escolheu vasos de barro deliberadamente. Não por descuido — por sabedoria. Porque no vaso frágil, a glória que brilha é inconfundivelmente d'Ele.",
+    visita: "Hoje, o Consolador te chama à santidade que não é perfeição, mas consagração. Ser vaso sagrado não é ser vaso sem trincas. É ser vaso disponível — entregue para que o tesouro seja nele guardado. A santidade que o Espírito opera não começa pela tua disciplina: começa pela tua entrega.",
+    caminho: "À medida que aceitas ser vaso de barro, algo paradoxal acontece: o tesouro brilha mais. Não apesar da fragilidade — através dela. Porque onde o vaso é fraco, a luz vaza por mais aberturas. E o Consolador que habita em vasos de barro transforma cada trinca em janela de graça.",
+    voz: "Eu escolhi morar em barro porque queria que soubesses: a excelência nunca foi tua — sempre foi Minha. E ao invés de te envergonhares das tuas trincas, aprende a vê-las como fendas por onde Minha luz pode sair.",
+    resistencia: "Ao esperares ser vaso perfeito antes de te oferecer, nunca te oferecerás. A perfeição que imaginas necessária é uma barreira que construíste — não uma exigência do Consolador.",
+    pratica: "Hoje, oferece-te como és — com as trincas, com as limitações, com o que ainda está se formando. Não esperes estar pronto. Ora: 'Consolador, habita este vaso frágil. Que o tesouro que carregas brilhe através das minhas fendas.'",
+    keyword: "VASO"
+  },
+  {
+    num: 75, archetype: "O Consolador", interaction: "Intimidade", symbol: "Coração",
+    verse: "E eu rogarei ao Pai, e ele vos dará outro Consolador, para que fique convosco para sempre.",
+    ref: "João 14:16",
+    latente: "Há um nível de proximidade com Deus que vai além da doutrina e da prática religiosa. É o nível da intimidade — do Consolador que não apenas visita, mas habita. Para sempre, disse o Cristo. Não como hóspede temporário, mas como morador permanente do coração.",
+    visita: "Hoje, o Consolador te convida para dentro — não para fora. Não para mais atividade, mais serviço, mais produção espiritual. Para dentro. Para o coração onde Ele já habita. A intimidade com o Espírito começa quando paras de buscá-Lo como se estivesse longe e passas a habitá-Lo como quem vive na mesma casa.",
+    caminho: "À medida que a intimidade com o Consolador aprofunda, o espiritual deixa de ser categoria separada da vida. Tudo passa a ser permeado pela Presença. O trabalho, a refeição, o descanso — tudo se torna encontro. E quem vive em intimidade com o Consolador, leva-O em cada ambiente que entra.",
+    voz: "Não te enviei para Me buscar em lugares distantes. Estou aqui — no teu coração. A intimidade que oferece não é resultado de performance espiritual: é a realidade que já é. Apenas volta para dentro, e Me encontrarás esperando.",
+    resistencia: "Ao tratares a espiritualidade como departamento separado da vida, perdes a intimidade que o Consolador oferece. Ele não quer ser visitado nos domingos — quer habitar todos os dias.",
+    pratica: "Hoje, em algum momento do dia comum — refeição, deslocamento, trabalho — conscientiza-te da Presença. Não precisa ser oração formal. Apenas reconhecimento. Ora: 'Consolador que habita em mim, aprofunda a intimidade — que eu saiba que moras aqui.'",
+    keyword: "CORAÇÃO"
+  },
+  {
+    num: 76, archetype: "O Consolador", interaction: "Consolação", symbol: "Choro",
+    verse: "Bem-aventurados os que choram, porque eles serão consolados.",
+    ref: "Mateus 5:4",
+    latente: "Há uma bênção escondida no choro que o mundo não enxerga. O Consolador não elimina as lágrimas — Ele as habita. E a promessa não é que o choro cessará imediatamente, mas que será consolado — preenchido com presença. Chorar diante do Espírito não é fraqueza: é abertura.",
+    visita: "Hoje, o Consolador se aproxima do teu choro — seja ele recente ou antigo, expresso ou reprimido. Ele não te diz para parar. Ele se senta contigo no meio das lágrimas e as transforma em encontro. A consolação que oferece não é explicação da dor — é companhia dentro dela.",
+    caminho: "Depois de ser consolado, o choro muda de natureza. Não desaparece — mas perde o desespero. Torna-se expressão de amor, de saudade, de profundidade. E quem foi consolado pelo Consolador torna-se capaz de consolar outros com a mesma consolação.",
+    voz: "Eu não te prometi ausência de lágrimas. Prometi que nenhuma tua cairia sem que Eu estivesse ali. Chora. Não como quem não tem esperança — mas como quem sabe que a consolação vem. Estou aqui, no meio do teu choro.",
+    resistencia: "Ao suprimires o choro por aparência de força, bloqueias a entrada da consolação. O Consolador não pode consolar o que não se permite ser visto.",
+    pratica: "Hoje, se há algo que quiseste chorar e não choraste, dá-te permissão. Não como indulgência — como honestidade diante do Consolador. Ora: 'Consolador, recebe minhas lágrimas. Que o meu choro não seja desespero, mas abertura para a Tua consolação.'",
+    keyword: "CHORO"
+  },
+  {
+    num: 77, archetype: "O Consolador", interaction: "Alegria", symbol: "Vinho",
+    verse: "E não vos embriagueis com vinho, em que há dissolução, mas enchei-vos do Espírito.",
+    ref: "Efésios 5:18",
+    latente: "Há uma alegria que o mundo oferece — efêmera, dependente de circunstâncias, que deixa ressaca. E há a alegria do Consolador — que não depende de tudo estar bem, que transborda onde parece não haver razão. O vinho do Espírito é o que enche sem esvaziar, que aquece sem queimar, que alegra sem viciar.",
+    visita: "Hoje, o Consolador traz alegria. Não necessariamente como emoção intensa — pode ser como leveza, como gratidão inesperada, como riso que surge sem motivo aparente. A alegria do Espírito não exige que tudo esteja resolvido. Ela coexiste com o que é incompleto — e isso é seu maior milagre.",
+    caminho: "Encher-se do Espírito é processo contínuo — não evento único. Como o vinho que enche o cálice: precisa ser reabastecido. E a alegria que o Consolador traz precisa ser cultivada com escolhas diárias de abertura. Cada momento de gratidão é uma taça reenchida.",
+    voz: "A alegria que ofereço não depende do que tens — depende de quem habita em ti. Enche-te de Mim, e descobrirás que podes estar em meio à escassez com o coração transbordando. Este vinho não embriaga — ele liberta.",
+    resistencia: "Ao buscares alegria nos substitutos que o mundo oferece, adias o encontro com a alegria real. O Consolador não pode encher o que está cheio de outras coisas.",
+    pratica: "Hoje, identifica uma fonte de alegria verdadeira — não distração, mas transbordamento. Cultiva-a com consciência. Ora: 'Consolador, enche-me da alegria que não depende de circunstância. Que eu transborde do que verdadeiramente alimenta.'",
+    keyword: "VINHO"
+  },
+  {
+    num: 78, archetype: "O Consolador", interaction: "União", symbol: "Corpo",
+    verse: "Pois assim como o corpo é um, tendo muitos membros, e todos os membros, sendo muitos, são um só corpo, assim também Cristo.",
+    ref: "1 Coríntios 12:12",
+    latente: "Há uma solidão espiritual que não é vocação ao silêncio — é isolamento. O Consolador não opera apenas no indivíduo: opera no corpo. E há partes do que és que só se revelam em comunidade — dons que dormem quando não há a quem servir, forças que ficam latentes quando não há com quem carregar.",
+    visita: "Hoje, o Consolador te convida para fora do isolamento. Não para qualquer coletivo, mas para o corpo onde teu membro faz falta. A união que o Espírito constrói é orgânica — cada parte tem função, cada função tem dignidade. E o membro que se isola, não apenas empobrece a si: empobrece o corpo inteiro.",
+    caminho: "Ao te inserires no corpo com abertura, descobres partes de ti que nunca se revelaram na solidão. A cura que o Consolador opera em comunidade é diferente da que opera no silêncio: ela envolve fricção, testemunho, partilha, suporte. E o amor que circula no corpo é o sinal mais visível da presença do Espírito.",
+    voz: "Eu não habito apenas em indivíduos — habito no corpo unido. E há algo que só se vê quando os membros estão juntos. Não te isoles do que Eu construí para te completar. O que te falta está no irmão que ainda não acolheste.",
+    resistencia: "Ao usares a espiritualidade como razão para o isolamento, perdes a dimensão mais rica do Consolador. O isolamento espiritual é uma das formas mais sutis de resistência ao Consolador.",
+    pratica: "Hoje, faz um gesto em direção ao corpo — uma mensagem, um encontro, uma oferta de presença. Não esperes sentir vontade: dá o passo. Ora: 'Consolador que une, leva-me para fora de mim mesmo. Que eu encontre Tua presença no irmão que ainda não reconheci.'",
+    keyword: "CORPO"
+  },
+  {
+    num: 79, archetype: "O Juiz", interaction: "Separação", symbol: "Porta",
+    verse: "Entrai pela porta estreita; porque larga é a porta e espaçoso o caminho que conduz à perdição, e muitos são os que entram por ela.",
+    ref: "Mateus 7:13",
+    latente: "Há uma separação que o Juiz opera — não por crueldade, mas por clareza. Nem toda porta que se abre é convite para entrar. Nem todo caminho largo é sinal de bênção. O Juiz não julga com indiferença: julga com a sabedoria de quem conhece o destino de cada rota.",
+    visita: "Hoje, estás diante de uma separação. Algo ou alguém que caminhou contigo até aqui não pode atravessar esta porta contigo. Não porque sejam maus, mas porque a porta estreita não comporta tudo. O Juiz separa não para empobrecer — para que o que atravessa seja o que realmente vale.",
+    caminho: "Ao atravessares a porta estreita, descobrirás que o que parecia limitação era, na verdade, definição. O caminho estreito não é menor — é mais preciso. E quem o escolhe conscientemente descobre que a leveza do que deixou compensa o peso da escolha.",
+    voz: "Não te ofereço o caminho mais fácil — ofereço o que leva aonde importa. A porta estreita exige que deixes algumas coisas do lado de fora. Mas o que não cabe por ela, não cabe no destino que preparei. Entra. A separação dói menos do que o arrependimento.",
+    resistencia: "Ao escolheres a porta larga por conforto, adias a separação que precisava acontecer. E o que deveria ter sido deixado para trás entra contigo — e te pesa dentro.",
+    pratica: "Hoje, identifica o que precisas deixar do lado de fora da porta estreita. Não forces — discerne. Ora: 'Juiz que separa com amor, mostra-me o que não pode atravessar esta porta comigo. Que eu tenha coragem de deixar o que me impede de entrar.'",
+    keyword: "PORTA"
+  },
+  {
+    num: 80, archetype: "O Juiz", interaction: "Discernimento", symbol: "Espelho",
+    verse: "Porque agora vemos como por espelho, em enigma; mas então veremos face a face.",
+    ref: "1 Coríntios 13:12",
+    latente: "Há uma limitação honesta no teu discernimento atual — e o Juiz não a condena. Vemos por espelho, em enigma: parcialmente, com distorções, com o que a perspectiva humana permite. E essa consciência da parcialidade não é fraqueza — é maturidade.",
+    visita: "Hoje, o discernimento que o Juiz oferece não é certeza absoluta. É a capacidade de ver com mais clareza do que antes — sem fingir ver tudo. O espelho que temos é real, mas imperfeito. E o Juiz pede que uses bem o que enxergas, sem pretender ver o que ainda não foi revelado.",
+    caminho: "À medida que te humilhas diante do que ainda não entendes, o espelho vai se tornando mais nítido. Não de uma vez — progressivamente. O Juiz revela face a face no tempo certo; por enquanto, pede fidelidade ao que já mostrou.",
+    voz: "Não te condeno por ver parcialmente — fui Eu quem determinou a medida de cada revelação. O que peço é que sejas fiel ao que já vês, e honesto sobre o que ainda é enigma. O espelho ficará mais claro. Por enquanto, cuida do reflexo que já tens.",
+    resistencia: "Ao fingires certeza onde há enigma, assumes o papel de juiz absoluto. E ao condenares outros com base no que vês parcialmente, usurpas um lugar que só o Juiz pode ter.",
+    pratica: "Hoje, identifica uma área onde tens julgado com mais certeza do que teu espelho permite. Devolve esse julgamento ao Juiz. Ora: 'Juiz que vê face a face, guarda-me da arrogância do espelho parcial.'",
+    keyword: "ESPELHO"
+  },
+  {
+    num: 81, archetype: "O Juiz", interaction: "Transparência", symbol: "Livro",
+    verse: "E vi os mortos, grandes e pequenos, em pé diante do trono, e abriram-se os livros; e abriu-se outro livro, que é o livro da vida.",
+    ref: "Apocalipse 20:12",
+    latente: "Há um registro que existe — não para condenar, mas para testemunhar. Cada escolha, cada palavra, cada gesto feito em amor ou em medo: tudo está escrito. O Livro do Juiz não é instrumento de punição — é espelho da totalidade de quem és. E a transparência que ele exige não começa no julgamento final: começa agora.",
+    visita: "Hoje, o Juiz convida à transparência. Não à exposição pública, não à confissão performática. À honestidade interior — ao tipo de clareza que só existe quando paras de fingir, inclusive para ti mesmo. O Livro já está aberto diante d'Ele. A questão não é o que Ele sabe — é o que tu estás disposto a reconhecer.",
+    caminho: "Viver com transparência diante do Juiz transforma a qualidade das escolhas. Quando sabes que tudo é visto, o que fazias no escuro passa a doer na luz. E o que fazias na luz, ganha nova profundidade de intenção. A transparência não é fardo — é liberdade.",
+    voz: "Eu já sei o que está escrito. Não abro o Livro para te surpreender — abro para que reconheças. A transparência que peço não é performance: é o alívio de não ter mais nada para esconder de Mim. Sê honesto. O Livro da vida já tem teu nome.",
+    resistencia: "Ao viveres em segredos que julgas necessários, carregas um peso que o Juiz nunca te pediu. A duplicidade interior corrói por dentro.",
+    pratica: "Hoje, traz à luz uma área da tua vida que tens mantido na sombra — não necessariamente para contar a alguém, mas para reconhecer diante do Juiz. Ora: 'Juiz que tudo vê, recebo a transparência como libertação.'",
+    keyword: "LIVRO"
+  },
+  {
+    num: 82, archetype: "O Juiz", interaction: "Exposição", symbol: "Lâmpada",
+    verse: "Nem se acende uma candeia para se pôr debaixo do alqueire, mas no velador, e ilumina a todos os que estão na casa.",
+    ref: "Mateus 5:15",
+    latente: "Há algo em ti que foi escondido — não por maldade, mas por medo da exposição. Um dom que não mostras, uma verdade que não dizes, uma luz que manténs debaixo do alqueire. O Juiz não expõe para envergonhar — Ele expõe para iluminar. E o que está escondido em ti permanece não só de outros, mas do próprio propósito para o qual foi dado.",
+    visita: "Hoje, o Juiz chama o que está escondido para o velador. Pode ser um dom não exercido, uma convicção não declarada, uma identidade não assumida. A exposição que Ele opera não é invasão — é convocação. Porque o que foi dado para iluminar, ao permanecer escondido, prejudica não só quem o guarda, mas todos os que precisariam da sua luz.",
+    caminho: "Ao colocar a lâmpada no velador, haverá visibilidade — e com ela, responsabilidade. A luz que se mostra pode ser questionada, criticada. Mas o Juiz sabe que o risco da visibilidade vale mais do que a segurança do escondimento. Expor o que é verdadeiro não é vaidade — é fidelidade ao que foi confiado.",
+    voz: "Não te dei luz para que a guardasses. A lâmpada que escondes por medo falha na sua razão de existir. Coloca-a no velador — e aceita que iluminar é também ser visto. O que é verdadeiro não precisa temer a luz.",
+    resistencia: "Ao manteres a lâmpada escondida por humildade falsa ou medo real, privas o mundo do que foi dado para ele. A modéstia que apaga dons não é virtude — é desperdício.",
+    pratica: "Hoje, identifica um dom, uma verdade ou uma convicção que tens mantido escondida. Pergunta honestamente: é humildade ou é medo? Ora: 'Juiz que expõe para iluminar, dá-me coragem de colocar minha lâmpada no velador.'",
+    keyword: "LÂMPADA"
+  },
+  {
+    num: 83, archetype: "O Juiz", interaction: "Peso", symbol: "Moeda",
+    verse: "Porque a todo o que tem será dado, e terá em abundância; mas ao que não tem, até o que tem ser-lhe-á tirado.",
+    ref: "Mateus 25:29",
+    latente: "Há algo que te foi confiado — e o Juiz pesa o que fizeste com isso. Não por crueldade, mas porque tudo que foi dado, foi dado com propósito. O talento enterrado por medo não é humildade — é desperdício de confiança. O Juiz não julga quem tem mais ou menos — julga o que foi feito com o que havia.",
+    visita: "Hoje, o Juiz pesa o que tens feito com o que recebeste. Não para condenar o pouco — para convidar ao mais. Há moedas em tua mão que ainda não foram colocadas a render. Dons adormecidos, oportunidades ignoradas, responsabilidades adiadas.",
+    caminho: "Quando assumes a responsabilidade pelo que foi confiado, algo muda. O que parecia pouco começa a multiplicar. E o que parecia fardo se revela privilégio. O Juiz não entrega mais ao que acumula sem usar — entrega mais ao que faz render o que já tem.",
+    voz: "Não te entrego talentos para que os guardes com segurança. A segurança que buscas ao enterrá-los é a tua perdição silenciosa. Abre a mão. Investe o que tens. O medo de perder custa mais do que qualquer risco de usar.",
+    resistencia: "Ao enterrares o que foi confiado por medo do fracasso, proteges o ego mas paralisas o Reino. O Juiz não te pedirá conta do que não tinhas — pedirá conta do que tinhas e não usaste.",
+    pratica: "Hoje, identifica um talento ou recurso que tens guardado por medo. Pergunta: como posso começar a colocá-lo a render — mesmo que em pequeno? Ora: 'Juiz que pesa com justiça, mostra-me o que enterrei por medo.'",
+    keyword: "MOEDA"
+  },
+  {
+    num: 84, archetype: "O Juiz", interaction: "Exame", symbol: "Areia",
+    verse: "Qualquer que ouve estas minhas palavras e não as pratica, assemelhá-lo-ei a um homem insensato que edificou a sua casa sobre a areia.",
+    ref: "Mateus 7:26",
+    latente: "O Juiz examina os fundamentos — não a aparência. Casas construídas sobre areia podem parecer sólidas por anos. Mas o exame do Juiz não espera pela tempestade para revelar o que está embaixo. Ele examina agora, enquanto ainda há tempo de reedificar. E o desconforto do exame preventivo é infinitamente menor do que a ruína do exame tardio.",
+    visita: "Hoje, o Juiz examina o que está embaixo do que construíste. Pode ser uma relação que parece sólida mas está sobre premissas frágeis. Pode ser uma convicção que nunca foi testada de verdade. Pode ser uma identidade construída sobre o que outros disseram, não sobre o que Deus confirmou.",
+    caminho: "O exame do Juiz não destrói o que foi construído sobre a Rocha. Ele apenas revela o que precisa ser refeito antes que a chuva chegue. E há uma misericórdia profunda nesse exame: não és condenado pelo que encontra — és convidado a reconstruir enquanto há tempo.",
+    voz: "Não examino para destruir — examino para que possas reconstruir enquanto há tempo. A areia que está embaixo não te define: é o que fazes com o que revelo que te define. Edifica sobre a Rocha. Ainda há tempo.",
+    resistencia: "Ao recusares o exame preventivo, apostas que a tempestade não virá. Mas ela vem — sempre. E o que não foi examinado e corrigido antes, desmorona com muito mais estrondo.",
+    pratica: "Hoje, deixa que o Juiz examine uma área da tua vida que ainda não foi testada. Não com medo — com abertura. Ora: 'Juiz que examina com misericórdia, mostra-me onde construí sobre areia. Que eu refaça os alicerces enquanto ainda há tempo e graça.'",
+    keyword: "AREIA"
+  },
+  {
+    num: 85, archetype: "O Juiz", interaction: "Retidão", symbol: "Caminho",
+    verse: "Há um caminho que parece reto ao homem, mas ao fim do qual há caminhos de morte.",
+    ref: "Provérbios 14:12",
+    latente: "Há caminhos que parecem certos mas não são — e o Juiz é quem conhece a diferença. Não todo caminho que parece reto leva ao que é verdadeiro. Algumas rotas são construídas com boas intenções sobre fundamentos errados. E o Juiz não condena a intenção — examina a direção.",
+    visita: "Hoje, o Juiz examina o caminho que tens seguido. Não apenas os atos — as motivações. Não apenas onde estás indo — por quê. A retidão que o Juiz exige não é perfeição de execução: é alinhamento de direção. E há uma diferença entre o caminho que parece reto a ti e o que é reto diante d'Ele.",
+    caminho: "Quando o Juiz aponta a diferença entre o caminho aparente e o verdadeiro, há desconforto. Mas o desconforto da correção é incomparavelmente menor do que o de chegar ao fim de um caminho errado. A retidão que o Juiz oferece é preciosa exatamente porque vem antes do fim.",
+    voz: "Eu vejo onde teu caminho leva antes que tu chegues lá. E quando aponto a correção, não é para te humilhar — é para que não chegues ao fim que não preparei para ti. A retidão que ofereço é presente, não punição.",
+    resistencia: "Ao confundires confiança com certeza de que teu caminho é o certo, fechas-te à correção do Juiz. E quem nunca questiona a própria direção, continua reto — na direção errada.",
+    pratica: "Hoje, submete uma área da tua vida ao exame do Juiz — não apenas o que fazes, mas para onde vai. Pergunta com sinceridade: 'Este caminho, onde termina?' Ora: 'Juiz que conhece os fins, examina minha direção.'",
+    keyword: "CAMINHO"
+  },
+  {
+    num: 86, archetype: "O Juiz", interaction: "Justiça", symbol: "Trono",
+    verse: "Porque Deus há de trazer a juízo toda obra, até toda obra oculta, seja boa ou má.",
+    ref: "Eclesiastes 12:14",
+    latente: "Há injustiças que sofreste e que nenhum tribunal humano resolveu. Há mal que ficou impune, bem que ficou sem reconhecimento, verdade que foi silenciada. O Trono do Juiz não é metáfora vazia — é a garantia de que nada escapa. Toda obra oculta será trazida à luz: o mal que foi feito no escuro, e o bem que foi feito sem testemunha.",
+    visita: "Hoje, o Juiz te convida a depositar no Trono o que não podes resolver. As injustiças que carregas como fardo, as contas que não fecharam, as dívidas que ninguém pagou. Não para esquecer — para confiar. O Trono da justiça não precisa da tua vingança para funcionar.",
+    caminho: "Ao depositares no Trono o que não te pertence resolver, algo se liberta em ti. A amargura que carregavas começa a perder peso. Não porque a injustiça não existiu, mas porque o Juiz a viu — e a registrou. E quem confia o julgamento ao Trono, fica livre para caminhar sem o peso da conta que não é sua.",
+    voz: "Eu vi o que fizeram contigo. Vi o que fizeste. Nada passou despercebido — nem o mal que sofreste, nem o bem que praticaste sem reconhecimento. O Trono não falha. Deposita aqui o que não és capaz de resolver — e caminha livre.",
+    resistencia: "Ao insistires em fazer justiça com tuas próprias mãos, usurpas o lugar do Juiz. E a justiça humana, mesmo bem intencionada, raramente é completa.",
+    pratica: "Hoje, nomeia uma injustiça que ainda carregas — sofrida ou cometida. Deposita conscientemente no Trono do Juiz. Ora: 'Juiz do Trono eterno, recebe o que não posso resolver. Que eu caminhe livre, confiando que Tua justiça é completa onde a minha falha.'",
+    keyword: "TRONO"
+  },
+  {
+    num: 87, archetype: "O Juiz", interaction: "Limite", symbol: "Muralha",
+    verse: "Determinou os tempos anteriormente ordenados e os limites da sua habitação.",
+    ref: "Atos 17:26",
+    latente: "Há limites que o Juiz estabeleceu — e que tens tentado ultrapassar. Não por maldade, mas por não reconhecer que alguns limites são proteção, não prisão. A muralha que o Juiz ergue ao redor da tua vida não te impede de ser livre: ela define o território onde podes florescer sem te destruir.",
+    visita: "Hoje, o Juiz fala sobre limites. Talvez os que estabeleceste e não estás respeitando. Talvez os que outros cruzaram e que não defendeste. Talvez os que o próprio Juiz determinou e que tens ressentido como restrição injusta. A muralha não é castigo — é arquitetura do que foi pensado para durar.",
+    caminho: "Quando aceitas os limites do Juiz, algo paradoxal acontece: a liberdade dentro deles se expande. Porque a energia que gastaves tentando ultrapassar o que foi delimitado, agora se concentra no que é possível. E o florescimento dentro dos limites corretos é mais abundante do que a dispersão fora deles.",
+    voz: "Os limites que estabeleci não são cicatrizes da tua liberdade — são o contorno do teu florescimento. Dentro deles, és livre para ser tudo o que és. Fora deles, te dispersas sem forma. Aprende a respeitar a muralha que te guarda.",
+    resistencia: "Ao resentires os limites como injustiça, gastas energia resistindo ao que te protege. E ao ultrapassares os limites estabelecidos, não ganhas liberdade — ganhas dispersão.",
+    pratica: "Hoje, identifica um limite — teu, dos outros, ou do Juiz — que tens resistido. Pergunta com honestidade: este limite me protege ou me aprisiona? Ora: 'Juiz que determina limites com sabedoria, ajuda-me a reconhecer a muralha que me guarda.'",
+    keyword: "MURALHA"
+  },
+  {
+    num: 88, archetype: "O Juiz", interaction: "Colheita", symbol: "Ceifa",
+    verse: "Não vos enganeis: Deus não se deixa escarnecer; porque tudo o que o homem semear, isso também ceifará.",
+    ref: "Gálatas 6:7",
+    latente: "Há sementes que plantaste — em amor ou em descuido — e o tempo da colheita chega. O Juiz não acelera nem atrasa a ceifa: ela obedece à lei que Ele mesmo estabeleceu. O que foi semeado em bondade, fidelidade e verdade está amadurecendo. O que foi semeado em medo, engano ou egoísmo também.",
+    visita: "Hoje, estás no tempo da ceifa. Algo que foi semeado há muito está pronto para ser colhido — seja fruto ou espinho. O Juiz não interpõe-se na colheita: ele a testemunha com perfeita justiça. Se o que colhes é bom, recebe com gratidão. Se o que colhes é amargo, recebe com honestidade.",
+    caminho: "A colheita do Juiz não é fim — é revelação. Ela mostra o que de fato foi semeado, para além das intenções declaradas. E quem recebe sua colheita com honestidade, tem nas mãos o mapa do que precisa semear diferente. O próximo ciclo começa com o que fazes com o que estás ceifando agora.",
+    voz: "Não te enganes: o que semeaste, colherás. Não como punição — como consequência natural de uma lei que criei para te ensinar. Se o que ceifas dói, pergunta o que plantaste. E se decidires semear diferente, o próximo ciclo será diferente.",
+    resistencia: "Ao negares a relação entre o que semeaste e o que colhes, perdes a lição mais valiosa da colheita. A recusa em aceitar a ceifa como espelho perpetua os ciclos que querias romper.",
+    pratica: "Hoje, observa o que estás colhendo na tua vida. Pergunta com honestidade: o que eu plantei para colher isso? Ora: 'Juiz da ceifa justa, ajuda-me a receber minha colheita com honestidade. E que o que aprendo nela me ensine a semear o que desejo colher.'",
+    keyword: "CEIFA"
+  },
+  {
+    num: 89, archetype: "O Juiz", interaction: "Verdade", symbol: "Fogo",
+    verse: "A obra de cada um será manifestada; porque o dia a declarará, pois pelo fogo será revelada; e o fogo provará qual seja a obra de cada um.",
+    ref: "1 Coríntios 3:13",
+    latente: "Há obras em ti que foram construídas com materiais diferentes — alguns para durar, outros para impressionar. O fogo da verdade do Juiz não destrói arbitrariamente: ele revela. O que foi construído com motivações puras, nascidas do amor, sobrevive. O que foi construído com aparências, vaidades, medos disfarçados, se consome.",
+    visita: "Hoje, o fogo da verdade examina tuas motivações. Não o que fizeste — por quê fizeste. Não o resultado — a origem. Porque obras idênticas na aparência podem ser radicalmente diferentes quando o fogo as toca. A verdade do Juiz não condena o que sobrevive — ela revela o que durou.",
+    caminho: "Quando o fogo termina o exame, o que sobra é o verdadeiro legado. Não o que foi aplaudido, não o que foi visível — o que foi feito com amor real. E essa clareza, embora às vezes dolorosa, é libertadora. O Juiz que revela pela verdade do fogo, oferece junto a revelação a chance de recomeçar.",
+    voz: "Não te assustes com o fogo que revela — assusta-te mais com o que seria descoberto se não houvesse fogo. O que é verdadeiro não teme a chama: sai dela mais limpo. O que é palha, melhor que arda agora do que no fim.",
+    resistencia: "Ao construíres para aparência em vez de para eternidade, investes o que não pode sobreviver ao fogo. A vida passada construindo o que o fogo consome é vida não vivida no que importa.",
+    pratica: "Hoje, examina uma obra da tua vida e pergunta: se o fogo da verdade tocasse nisto, o que sobreviveria? Não te condenes pelo que é palha. Apenas decide construir diferente. Ora: 'Juiz da verdade que revela pelo fogo, examina minhas obras. Que o que é palha queime agora — e o que é ouro, brilhe.'",
+    keyword: "FOGO"
+  },
+  {
+    num: 90, archetype: "O Juiz", interaction: "Silêncio", symbol: "Tribunal",
+    verse: "E toda a multidão estava em silêncio, e ouviam Paulo e Barnabé contarem quantos sinais e maravilhas Deus tinha feito.",
+    ref: "Atos 15:12",
+    latente: "Há momentos em que o Juiz exige silêncio — não como ausência, mas como postura. O tribunal onde a verdade é pesada não suporta o barulho das defesas apressadas. E o Juiz que preside esse tribunal não precisa de teu discurso — precisa da tua presença honesta. O silêncio diante do tribunal é a forma mais corajosa de comparecer.",
+    visita: "Hoje, o Juiz convida ao silêncio do tribunal interior. Não para condenar — para ouvir. Há algo que Ele quer dizer que não consegue enquanto tu te defende, explica e justifica. O silêncio que o tribunal exige não é resignação: é a disposição de parar de falar o suficiente para que a verdade possa ser ouvida.",
+    caminho: "No silêncio do tribunal, o que precisa ser dito emerge. Não com dramaturgia — com clareza. E o que o Juiz pronuncia no silêncio não condena quem o recebe com abertura: liberta-o do peso de continuar argumentando contra o que já é verdade.",
+    voz: "Para. Ouve. O tribunal não precisa do teu discurso de defesa — precisa da tua presença. Quando silencias diante de Mim, Eu posso dizer o que precisas ouvir. E o que digo no silêncio do tribunal, é mais misericordioso do que qualquer argumento que poderias preparar.",
+    resistencia: "Ao encheres o silêncio do tribunal com justificativas, não deixas que o Juiz fale. E o que não é dito no silêncio, precisa ser dito de outra forma — geralmente mais difícil.",
+    pratica: "Hoje, apresenta-te ao tribunal interior em silêncio. Sem defesa, sem argumento, sem explicação. Apenas presença: a tua e a d'Ele. Ora: 'Juiz que fala no silêncio, aqui estou — sem discurso. Diz o que preciso ouvir.'",
+    keyword: "TRIBUNAL"
+  },
+  {
+    num: 91, archetype: "O Juiz", interaction: "Sentença", symbol: "Eternidade",
+    verse: "Vinde, benditos de meu Pai, recebei por herança o reino que vos está preparado desde a fundação do mundo.",
+    ref: "Mateus 25:34",
+    latente: "Há uma sentença que o Juiz pronunciará — e ela não será surpresa para quem viveu com atenção. Não é condenação que aguarda no fim para os que caminharam com fidelidade. É reconhecimento. A sentença final do Juiz é o eco do que foi vivido — amplificado pela eternidade. E o Reino que foi preparado desde a fundação do mundo não foi preparado para outros: foi preparado para ti.",
+    visita: "Hoje, o Juiz te convida a olhar para o fim com esperança — não com terror. A eternidade não é ameaça para quem vive com olhos abertos. É destino. A sentença que aguarda não é incógnita para quem conhece o Juiz: é a consumação de tudo que foi amado, servido e entregue com fidelidade ao longo do caminho.",
+    caminho: "Viver com a eternidade em vista não retira da vida presente — aprofunda-a. Cada escolha feita à luz da sentença final ganha peso e leveza ao mesmo tempo. Peso, porque importa. Leveza, porque o Juiz já preparou o destino. E quem caminha sabendo para onde vai, caminha diferente de quem vaga sem direção.",
+    voz: "Preparei um lugar para ti desde antes de tu existires. A sentença que pronunciarei não será novidade para ti — será confirmação do que o teu espírito sempre soube. Caminha. Serve. Ama. E no fim, ouve o que preparo para te dizer: bem-vindo.",
+    resistencia: "Ao viveres como se a eternidade não existisse, perdes o eixo que dá sentido ao presente. As escolhas sem horizonte eterno tendem ao imediato — e o imediato apodrece.",
+    pratica: "Hoje, senta em silêncio e imagina o momento da sentença do Juiz. Não com medo — com esperança. Pergunta: o que quero que esteja escrito no Livro da minha vida quando esse momento chegar? Ora: 'Juiz eterno, que eu viva hoje à luz da sentença que preparaste. Que minha vida seja digna do vinde que desejo ouvir no fim.'",
+    keyword: "ETERNIDADE"
+  }
+];
+
+// Font size control
+let currentFontSize = 14;
+const minFont = 11, maxFont = 20;
+
+function changeFontSize(delta) {
+  currentFontSize = Math.min(maxFont, Math.max(minFont, currentFontSize + delta));
+  document.querySelectorAll('.entry-body, .voz-text, .step-text').forEach(el => {
+    el.style.fontSize = currentFontSize + 'px';
+  });
+  document.querySelectorAll('.entry-verse-text').forEach(el => {
+    el.style.fontSize = (currentFontSize + 1) + 'px';
+  });
+}
+
+function openScroll() {
+  const entry = entries[Math.floor(Math.random() * entries.length)];
+  populateScroll(entry);
+  const overlay = document.getElementById('scrollOverlay');
+  overlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function populateScroll(e) {
+  document.getElementById('entryNum').textContent = `ENTRADA ${e.num}`;
+  document.getElementById('entryTitle').textContent = `${e.archetype} · ${e.interaction} · ${e.symbol}`;
+  document.getElementById('entryArchetype').textContent = `Arquétipo: ${e.archetype}`;
+  document.getElementById('entryVerse').textContent = `"${e.verse}"`;
+  document.getElementById('entryRef').textContent = `— ${e.ref}`;
+  document.getElementById('entryLatente').textContent = e.latente;
+  document.getElementById('entryVisita').textContent = e.visita;
+  document.getElementById('entryCaminho').textContent = e.caminho;
+  document.getElementById('entryVoz').textContent = `"${e.voz}"`;
+  document.getElementById('entryResistencia').textContent = e.resistencia;
+  document.getElementById('entryCaminhoPratica').textContent = e.pratica;
+  document.getElementById('entryKeyword').textContent = e.keyword;
+  // Scroll to top of content
+  document.getElementById('scrollContent').scrollTop = 0;
+}
+
+function closeScroll() {
+  const overlay = document.getElementById('scrollOverlay');
+  const wrap = document.getElementById('scrollWrap');
+  wrap.style.transform = 'scaleY(0)';
+  setTimeout(() => {
+    overlay.classList.remove('active');
+    wrap.style.transform = '';
+    document.body.style.overflow = '';
+  }, 600);
+}
+
+function closeOnBackdrop(e) {
+  if (e.target === document.getElementById('scrollOverlay')) closeScroll();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeScroll();
+});
+</script>
+</body>
+</html>
